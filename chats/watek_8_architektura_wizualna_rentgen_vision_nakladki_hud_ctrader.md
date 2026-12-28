@@ -62,8 +62,8 @@ Kluczowa zasada semantyczna: **gęstość optyczna (wypełnienie) odpowiada wył
 * **Ściana-Wydmuszka (*Hollow Wall Survival*):** jeśli poziom formalnie obronił cenę, ale hazard wyczerpania rezerwy z Wątku 2 przekracza próg krytyczny (`> 75%`), lita bryła dostaje **wewnętrzne pęknięcia (pionowe żebrowanie)**. Sygnał: *„Poziom wytrzymał pierwszy test, ale jest wydrenowany — nie stawiaj przed nim zleceń”*.
 * **Menisk Drobnicy (*Queue Jumping / Pennying Halo*):** cienka jasna warga o 1–2 ticki przed ścianą pokazuje boty ustawiające się przed murem (potwierdzenie autentyczności); jej gwałtowne cofnięcie się do wnętrza ściany ostrzega o pęknięciu muru na dziesiątki milisekund przed przełamaniem.
 
-### B. Ciemna Masa ($\widehat{M}_{\text{dark}}$) — „Podwodny Kil i Topologia Krawędzi”
-Aby trader nigdy nie pomylił widocznego zlecenia limit z płynnością ukrytą, stosujemy **asymetrię lewo–prawo na Grzbiecie Tomograficznym**: widoczne L2 rośnie od osi grzbietu **w prawo**, a zrekonstruowana Ciemna Masa $\widehat{M}_{\text{dark}}(p)$ wyrasta od osi grzbietu **w lewo (w stronę świec) jako zaostrzony podwodny kil**:
+### B. Ciemna Masa ($\widehat{M}\sb{\text{dark}}$) — „Podwodny Kil i Topologia Krawędzi”
+Aby trader nigdy nie pomylił widocznego zlecenia limit z płynnością ukrytą, stosujemy **asymetrię lewo–prawo na Grzbiecie Tomograficznym**: widoczne L2 rośnie od osi grzbietu **w prawo**, a zrekonstruowana Ciemna Masa $\widehat{M}\sb{\text{dark}}(p)$ wyrasta od osi grzbietu **w lewo (w stronę świec) jako zaostrzony podwodny kil**:
 1. **Icebergi (Natywne i API z Jitterem):** ostry, geometryczny kil krystaliczny (morski błękit/cyjan) z wbudowanym mikro-paskiem paliwa `[███░░ 62%]`, pokazującym szacowaną pozostałą pod wodą rezerwę rodzica oraz mikro-puls zsynchronizowany z intensywnością dolewek Hawkesa.
 2. **Elastyczne Poduszki Strefowe (*Elastic Zone Cushioning*):** brak pojedynczej ostrej linii — miękki, półprzezroczysty gradient o strukturze plastra miodu rozpięty na całym pasie cenowym, komunikujący „żelową” strefę tłumienia pędu.
 3. **Bariery Snajperów Agresywnych (*IOC Counter-Sniper*):** na osi L2 widać pustkę, ale przez strefę przyszłą biegnie **cienka linia z zębami piły (`▲▼▲▼`)** skierowanymi przeciw nadchodzącej cenie — wizualny odpowiednik drutu potykacza (*„Książka pusta, poziom broniony ogniem rynkowym IOC”*).
@@ -153,9 +153,7 @@ Aby nie przekraczać pojemności roboczej percepcji wzrokowej (`4 ± 1` aktywne 
 ### Mechanizm *Context-Triggered Visibility (CTV)* i Budżet Uwagi:
 1. **Bramkowanie osiągalnością i kwantylem anomalii:** przezroczystość dowolnego obiektu na poziomie `p` jest ciągłą funkcją prawdopodobieństwa dotarcia w bieżącym reżimie oraz siły anomalii:
 
-   $$
-   \alpha_{\text{vis}}(p, t) = \alpha_{\max} \cdot \sigma\!\left(\frac{P_{\text{reach}}(p, \tau^*) - \theta_r}{\kappa_r}\right) \cdot \sigma\!\left(\frac{Z_{\text{mass}}(p) - \theta_z}{\kappa_z}\right)
-   $$
+   $$\alpha_{\text{vis}}(p, t) = \alpha_{\max} \cdot \sigma\left(\frac{P_{\text{reach}}(p, \tau^{\ast}) - \theta_r}{\kappa_r}\right) \cdot \sigma\left(\frac{Z_{\text{mass}}(p) - \theta_z}{\kappa_z}\right)$$
 
    Ściana oddalona o `1200 USD` w spokojnej kompresji ma `alpha < 8%` (nie rozprasza), ale w sekundzie otwarcia Tunelu Próżni jej $P_{\text{reach}}$ skacze i poziom samoczynnie wyłania się z mroku.
 2. **Automatyczna modulacja przez Reżim (sprzężenie z Wątkiem 5):** w reżimie `CASCADE / -GEX SQUEEZE` system automatycznie tłumi drobne pasywne ściany L2 (które rynek przebija jak papier), a podbija kontrast Tuneli Próżni, klastrów likwidacji $P_{\text{cascade}}$ oraz dalekich siatek hamowania $P_{\text{exhaustion}}$. W reżimie `GAMMA PIN / CRYSTAL` priorytet dostają klamry `+GEX`, korytarzowanie MM i poduszki icebergowe.

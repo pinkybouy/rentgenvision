@@ -86,7 +86,7 @@ W nieliniowej mikrostrukturze pokrewne wielkości fizyczne (prędkość ceny, p�
 ## 5. Katalog 12 Warstw Probabilistycznych i Tomograficznych „Rentgen Vision”
 
 1. **Tomografia Prawdy vs. Iluzji $P_{\text{real}}(p)$** — rozdział widocznej książki na twardy rdzeń i mgłę HFT.
-2. **Mapa Ciemnej Masy $\widehat{M}_{\text{dark}}(p)$** — rekonstrukcja ukrytych icebergów, poduszek, snajperów IOC i ścian Gammy.
+2. **Mapa Ciemnej Masy $\widehat{M}\sb{\text{dark}}(p)$** — rekonstrukcja ukrytych icebergów, poduszek, snajperów IOC i ścian Gammy.
 3. **Asymetryczny Stożek Kosztu Ruchu (*Path of Least Resistance*)** — stosunek realnego kapitału potrzebnego na ruch $+\Delta P$ względem $-\Delta P$.
 4. **Chmura Prawdopodobieństwa Dotarcia $P_{\text{reach}}(p, \tau)$** — gęstość pierwszego przejścia, tunele szybkiego przelotu i strefy lepkości.
 5. **Trójstanowy Rozkład Kontaktu ($P_{\text{bounce}}$ / $P_{\text{break}}$ / $P_{\text{pin}}$)** — dynamiczne szanse zachowania ceny przy interakcji z barierą lub blizną.
@@ -95,7 +95,7 @@ W nieliniowej mikrostrukturze pokrewne wielkości fizyczne (prędkość ceny, p�
 8. **Wektory Migracji Płynności (*Orderflow Optical Flow*)** — wizualizacja ruchu dużych bloków kapitału po drabince cenowej.
 9. **Radar Przejść Fazowych MM (*Pre-Breakout Boil Gauge*)** — detektor przejścia książki ze stanu krystalicznego we wrzenie przed wybiciem.
 10. **Kompas Przewodnictwa i Lead–Lag (*Driver Attribution HUD*)** — atrybucja sterowania ceną (Spot USD vs Perp USDT vs CME/Opcje vs Arbitraż).
-11. **Ślad Aktywnych Programów Wielorybów (*Parent-Order Footprint*)** — kierunek, rytm i tempo (\$/min) pracujących w tle algorytmów TWAP/VWAP/POV.
+11. **Ślad Aktywnych Programów Wielorybów (*Parent-Order Footprint*)** — kierunek, rytm i tempo (`$/min`) pracujących w tle algorytmów TWAP/VWAP/POV.
 12. **Mapa Pamięci i Polaryzacji Blizn (*Scar Polarity Overlay*)** — zakotwiczone strefy historycznych anomalii z polaryzacją (*magnes* vs *bariera*) i stopniem rozładowania.
 
 ---
@@ -126,3 +126,34 @@ Po zakończeniu etapu koncepcyjno-matematycznego w dowolnym wątku (1–8), popr
 4. **Wyjścia modułu (wektory stanu / pola przekazywane wyżej):** ...
 5. **Kandydaci na Hybrydy (z którymi narzędziami z innych wątków warto to skrzyżować):** ...
 6. **Hipotezy falsyfikacyjne dla Laboratorium Walidacji (Wątek 7):** ...
+
+---
+
+## 8. Standard Formatowania Wzorów LaTeX (Synchronizacja GitHub ↔ PC)
+
+> [!IMPORTANT]
+> **Kluczowa uwaga przy `push` / `pull` między GitHubem a PC:** GitHub Flavored Markdown (GFM) parsuje znaki Markdowna (`_`, `*`, `\`, `|`, `)$)`) **zanim** przekaże treść do MathJax. Lokalne edytory na PC (Obsidian, VS Code, Typora, Pandoc) mają inne priorytety parsowania i mogą wyświetlać dany wzór poprawnie lokalnie, mimo że na GitHubie się rozpadnie — i odwrotnie (składnia specyficzna dla GitHuba `` $`...`$ `` / ```` ```math ```` nie jest natywnie obsługiwana np. w Obsidianie). Trzymaj się poniższej tabeli przy każdej edycji i synchronizacji.
+
+| Zjawisko / element | Niebezpieczne (psuje się na GitHubie lub PC) | Bezpieczny standard w repozytorium | Zgodność |
+| :--- | :--- | :--- | :--- |
+| Indeks po `}`, `)`, `]`, `+`, `-` w `$...$` | `$\widehat{M}_{\text{dark}}$`, `$\mathbf{R}_t$` (GFM otwiera `<em>`) | `$\widehat{M}\sb{\text{dark}}$`, `$\mathbf{R}\sb{t}$` | GitHub + PC |
+| Gwiazdka / sprzężenie w `$...$` | `$p^* + j^*$` (GFM otwiera `<em>`) | `$p^{\ast} + j^{\ast}$`, `$\ast$` | GitHub + PC |
+| Cienkie/średnie odstępy i brakujący `\!` | `\,`, `\;`, `\:`, `\!` (GFM ucina `\`) | `\thinspace`, `\thickspace`, `\medspace` (usuwać `\!`) | GitHub + PC |
+| Klamry, norma, podkreślenie w tekście wzoru | `\{`, `\}`, `\|`, `\_` (GFM ucina `\`) | `\lbrace`, `\rbrace`, `\Vert`, `\textunderscore` | GitHub + PC |
+| Zakończenie wzoru `)$)` w nawiasie | `($\sigma(t)$)` (bug parsera GFM) | `($\sigma(t){}$)` (niewidoczna pusta grupa) | GitHub + PC |
+| Kursywa otaczająca wzór `$...$` | `*tekst $x$ tekst*` | `*tekst* $x$ *tekst*` | GitHub + PC |
+| Pionowe kreski w tabelach Markdown | `\| $\|x\| \mid y$ \|` (rozbija kolumny) | `\| $\lvert x \rvert \mid y$ \|` | GitHub + PC |
+| Samodzielny wzór blokowy | jednolinijkowy `$$...$$` z `\,`/`\{` | wielolinijkowy `$$` z pustymi liniami przed i po | GitHub + PC |
+| Wzór blokowy wewnątrz listy punktowanej | wcięty wielolinijkowy `   $$` (nie działa w GFM) | wcięty jednolinijkowy `   $$...$$` z pustymi liniami przed/po (z `\sb`, `\thinspace` itd.) | GitHub + PC |
+| Kwoty i jednostki z dolarem `$` | `\$50k`, `(\$/min)` (GFM łączy w wzór) | `` `$50k` ``, `` `$/min` `` | GitHub + PC |
+| Wzór zawierający `\%`, `\&` lub macierz `\\` | zwykłe `$...$` / `$$...$$` (GFM ucina `\` — `%` staje się komentarzem) | inline `` $`...`$ `` lub blok ```` ```math ```` (**nie cofać do `$...$` przy edycji na PC!**) | GitHub 100% (uwaga na PC) |
+
+### Weryfikacja renderowania GitHuba przed `push`
+Przed wypchnięciem zmian z wzorami warto sprawdzić plik przez oficjalne API renderera GitHuba (wymaga zalogowanego `gh`):
+
+```bash
+gh api /markdown -X POST -f mode=gfm -F text=@sciezka/do/pliku.md | grep -n '\$'
+```
+
+Wynik nie powinien zawierać surowych znaków `$` poza znacznikami `<math-renderer>`, `<code>` oraz `<pre>`. Analogiczna przypominajka znajduje się na początku [`chats/watek_0_master_hub.md`](chats/watek_0_master_hub.md).
+

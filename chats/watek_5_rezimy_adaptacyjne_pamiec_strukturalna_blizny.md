@@ -50,20 +50,22 @@ Klasyczne podejścia cierpią na dwa błędy konstrukcyjne:
 ### Koncepcja A: Pięciowiązkowa Rozmaitość Stanu Reżimu $\boldsymbol{\mathcal{R}}(t)$
 Zamiast jednego wektora klasyfikacyjnego opisujemy stan rynku jako punkt na iloczynie kartezjańskim pięciu fizycznie odmiennych wiązek (fibers):
 
-$$\boldsymbol{\mathcal{R}}(t) = \Big( \boldsymbol{\phi}_{\text{phase}}(t),\; \mathbf{d}_{\text{drv}}(t),\; \mathbf{g}_{\text{opt}}(t),\; \ell_{\text{med}}(t),\; \boldsymbol{\chi}_{\text{clock}}(t) \Big)$$
+$$
+\boldsymbol{\mathcal{R}}(t) = \Big( \boldsymbol{\phi}\sb{\text{phase}}(t),\thickspace \mathbf{d}\sb{\text{drv}}(t),\thickspace \mathbf{g}\sb{\text{opt}}(t),\thickspace \ell_{\text{med}}(t),\thickspace \boldsymbol{\chi}\sb{\text{clock}}(t) \Big)
+$$
 
-1. **Wiązka I — Termodynamiczny Stan Skupienia Książki ($\boldsymbol{\phi}_{\text{phase}} \in \Delta^3$, sympleks 4-stanowy z Wątków 1 i 3):**
+1. **Wiązka I — Termodynamiczny Stan Skupienia Książki ($\boldsymbol{\phi}\sb{\text{phase}} \in \Delta^3$, sympleks 4-stanowy z Wątków 1 i 3):**
    * $\phi_{\text{cryst}}$ (*Krystaliczna Kompresja*): wysoki udział Twardego Rdzenia (*Sticky Book*), niska entropia anulowań, stabilny czas życia BBO, symetryczny powrót mikro-ceny do średniej.
    * $\phi_{\text{boil}}$ (*Przed-wybiciowe Wrzenie / Stan Krytyczny*): prędkość samej ceny bliska zeru, ale eksplozja temperatury MM — gwałtowny spadek czasu życia BBO, narastanie migotania sub-50ms (*Flicker*), mikro-dylatacja spreadu i ucieczka drobnicy sprzed ścian (*Queue Jumping Exit*). To mikrostrukturalny odpowiednik przejścia fazowego tuż przed złamaniem symetrii.
    * $\phi_{\text{lam}}$ (*Laminarny Trend Kierunkowy*): uporządkowany dryf ceny wspierany przez schodkowo podążającą absorpcję pasywną (*Stepping-Up/Down Absorption*) i zdrową lepkość książki.
    * $\phi_{\text{casc}}$ (*Dyslokacja / Kaskada / Próżnia*): masowe *Phantom Pulls*, rozszczepienie `markPrice` względem `lastPrice`, nadkrytyczne samowzbudzenie procesów uderzeń i nieciągłe przeskoki przez tunele próżniowe.
 
-2. **Wiązka II — Wektor Napędu i Czystości Kapitału ($\mathbf{d}_{\text{drv}} \in [-1, 1]^2 \times [0, 1]$, z Wątku 4):**
+2. **Wiązka II — Wektor Napędu i Czystości Kapitału ($\mathbf{d}\sb{\text{drv}} \in [-1, 1]^2 \times [0, 1]$, z Wątku 4):**
    * $d_{\text{dir}} \in [-1, +1]$: wypadkowy kierunek odkrywania ceny ważony dynamicznym *Information Share*.
    * $d_{\text{purity}} \in [-1, +1]$: jakość paliwa — od `+1` (*Spot-Led Organic*: prowadzenie przez czysty Spot USD/USDC, CME i printy RFQ przy stabilnym lub spadającym lewarze) do `-1` (*Perp-Led Hollow Move*: ruch ciągnięty agresją na Perpie USDT z $\Delta\text{OI} > 0$ przy cichej pasywnej dystrybucji na Spocie).
    * $d_{\text{mask}} \in [0, 1]$: udział przepływów neutralnych deltowo (arbitraż *Cash & Carry* + szum bezprowizyjnych par stablecoinowych).
 
-3. **Wiązka III — Pole Więzów Opcyjnych ($\mathbf{g}_{\text{opt}} = (g_{\text{GEX}}, \pi_{\text{pin}})$, z Wątku 4):**
+3. **Wiązka III — Pole Więzów Opcyjnych ($\mathbf{g}\sb{\text{opt}} = (g_{\text{GEX}}, \pi_{\text{pin}})$, z Wątku 4):**
    * $g_{\text{GEX}}(p, t) \in \mathbb{R}$: lokalna efektywna impedancja Gammy animatorów opcyjnych przeliczona na równoważny wymuszony przepływ hedgingowy (`BTC` na `1%` ruchu ceny). Dla $g_{\text{GEX}} > 0$ rynek ma wbudowany **tłumik harmoniczny** (dealerzy kupują spadki i sprzedają wzrosty); dla $g_{\text{GEX}} < 0$ rynek dostaje **ujemną masę bezwładną** (dealerzy mechanicznie gonią cenę, przyspieszając kaskadę).
    * $\pi_{\text{pin}} \in [0, 1]$: natężenie przykucia (*Gamma / Corridor Pinning*) ważone czasem do wygaśnięcia ($\tau_{\text{exp}}^{-1/2}$ dla 0DTE) i bliskością dominującego strike'a.
 
@@ -71,15 +73,19 @@ $$\boldsymbol{\mathcal{R}}(t) = \Big( \boldsymbol{\phi}_{\text{phase}}(t),\; \ma
    * Oddziela *spokojną konsolidację na grubym rynku* od *cienkich / martwych okien płynności* (niedzielne noce, przełomy sesji Azja/Europa, wyjałowienie książki bezpośrednio po kaskadzie).
    * Kluczowa obserwacja: w martwej sesji sam BBO może wyglądać normalnie (wąski spread kwotowany przez 2 boty HFT), ale **gradient krzywej *Real Cost-to-Move* 15 ticków głębiej jest pusty** (wysoka kruchość $\kappa_{\text{frag}}$ — pozorna cisza o ekstremalnej podatności na *Engineered Stop-Run*).
 
-5. **Wiązka V — Fazowy Zegar Osobliwości Protokołowych i Makro ($\boldsymbol{\chi}_{\text{clock}}(t)$):**
+5. **Wiązka V — Fazowy Zegar Osobliwości Protokołowych i Makro ($\boldsymbol{\chi}\sb{\text{clock}}(t){}$):**
    * Choć krypto handluje 24/7, czas instytucjonalny i protokołowy jest silnie niejednorodny. Zamiast flag binarnych modelujemy **asymetryczne jądra fazowe** (osobne narastanie napięcia *pre-event* i relaksacja *post-event*) dla deterministycznych punktów osobliwych:
-     $$\chi_m(t) = \mathcal{K}_m^{\text{pre}}(T_m - t)\,\mathbb{I}_{t < T_m} + \mathcal{K}_m^{\text{post}}(t - T_m)\,\mathbb{I}_{t \ge T_m}$$
+
+     $$\chi_m(t) = \mathcal{K}\sb{m}^{\text{pre}}(T_m - t)\thinspace\mathbb{I}\sb{t < T_m} + \mathcal{K}\sb{m}^{\text{post}}(t - T_m)\thinspace\mathbb{I}\sb{t \ge T_m}$$
+
    * Obejmuje to: (a) **8-godzinne okna settlementu fundingu** (przed `T_m`: korytarzowanie ceny i manipulacja `markPrice`; milisekundy po `T_m`: gwałtowne zwolnienie sprężyny i odwrócenie), (b) **wygasania opcji Deribit 08:00 UTC** (nagłe „odpięcie” ściany Gammy w sekundzie wygaśnięcia!), (c) **otwarcia CME / sesji kasowej USA oraz okna fixingu indeksów ETF** (np. okno kalkulacji BRRNY, gdzie udział algorytmów TWAP/POV rośnie skokowo).
 
-### Koncepcja B: Tensor Sprzężeń Krzyżowych $\mathbf{T}_{\mathcal{R}}(t)$ i Bezopóźnieniowa Estymacja Punktowa
+### Koncepcja B: Tensor Sprzężeń Krzyżowych $\mathbf{T}\sb{\mathcal{R}}(t)$ i Bezopóźnieniowa Estymacja Punktowa
 Najgroźniejsze i najbardziej dochodowe stany rynku nie leżą na pojedynczych osiach, lecz w **iloczynie zewnętrznym (tensorze kowariancji/interakcji)** między wiązkami:
 
-$$\mathbf{T}_{\mathcal{R}}(t) = \boldsymbol{\psi}(t) \otimes \boldsymbol{\psi}(t)$$
+$$
+\mathbf{T}\sb{\mathcal{R}}(t) = \boldsymbol{\psi}(t) \otimes \boldsymbol{\psi}(t)
+$$
 
 gdzie $\boldsymbol{\psi}(t)$ jest spłaszczonym wektorem wszystkich pięciu wiązek. Przykładowo:
 * Składowa $\phi_{\text{boil}} \cdot \max(0, -g_{\text{GEX}}) \cdot \kappa_{\text{frag}}$ mierzy **Zagrożenie Próżniowym Squeeze'em Ujemnej Gammy** (wrzenie MM + cienki arkusz + ujemna Gamma = nadchodzący ruch skokowy rzędu setek dolarów w sekundy).
@@ -87,10 +93,14 @@ gdzie $\boldsymbol{\psi}(t)$ jest spłaszczonym wektorem wszystkich pięciu wią
 
 **Jak uniknąć opóźnienia (Zero-Lag Estimation)?**
 1. **Filtracja Wonhama sterowana innowacjami procesów punktowych:** prawdopodobieństwa stanów nie są liczone ze średnich ruchomych ceny, lecz aktualizowane **w każdej milisekundzie zdarzenia** (`trade`, `cancel`, `BBO shift`) poprzez różniczkę logarytmu ilorazu wiarygodności intensywności zdarzeń:
-   $$d\log\frac{\phi_i(t)}{\phi_j(t)} = \mu_{ij}\big(\boldsymbol{\mathcal{R}}(t)\big)\,dt + \sum_{c \in \mathcal{C}} \log\!\left(\frac{\lambda_c^{(i)}(t^-)}{\lambda_c^{(j)}(t^-)}\right) dN_c(t)$$
+
+   $$d\log\frac{\phi_i(t)}{\phi_j(t)} = \mu_{ij}\big(\boldsymbol{\mathcal{R}}(t)\big)\thinspace dt + \sum_{c \in \mathcal{C}} \log\left(\frac{\lambda_c^{(i)}(t^-)}{\lambda_c^{(j)}(t^-)}\right) dN_c(t)$$
+
    Gdy w ciągu `15 ms` następuje seria 40 synchronicznych anulowań (*Phantom Pull*) na 3 giełdach, człon skokowy $dN_{\text{pull}}(t)$ przestawia wektor reżimu **natychmiast**, zanim cena zdąży przesunąć się o 2 ticki.
 2. **Prędkość Informacyjna Fishera ($v_{\text{Fisher}}$) jako detektor zmiany praw fizyki:** liczymy metrykę Riemannowską Fishera-Rao na sympleksie reżimu:
-   $$v_{\text{Fisher}}(t) = 2 \left\| \frac{d}{dt}\sqrt{\boldsymbol{\phi}_{\text{phase}}(t)} \right\|_2$$
+
+   $$v_{\text{Fisher}}(t) = 2 \left\Vert \frac{d}{dt}\sqrt{\boldsymbol{\phi}\sb{\text{phase}}(t)} \right\Vert_2$$
+
    Skok $v_{\text{Fisher}}(t)$ oznacza, że **sam układ odniesienia właśnie przyspiesza zmianę fazową** — co automatycznie skraca pamięć wszystkich filtrów w Wątkach 1–4.
 
 ---
@@ -102,16 +112,20 @@ W klasycznej analizie odległość między poziomami to $|p - P_{\text{mid}}|$, 
 ### 2.1. Dynamiczna Siatka Cenowa (Foveated & Regime-Scaled Price Bucketing)
 Klasyczny świecowy ATR jest bezużyteczny na sub-sekundach (miesza trend z szumem i spóźnia się o minuty). Zamiast niego wprowadzamy **trójwarstwowy mechanizm siatki**:
 
-1. **Skala Niespodzianki Mikrostrukturalnej ($\sigma_{\text{micro}}(t)$):**
-   Łączymy estymator zmienności zrealizowanej odporny na szum mikrostruktury (*Two-Scale / Pre-Averaged Realized Volatility* liczony na międzygiełdowym *Microprice* w oknach sub-sekundowych i kilku-sekundowych) z bieżącą dylatacją efektywnego spreadu $\bar{s}_{\text{eff}}(t)$:
-   $$\Delta p_{\text{base}}(t \mid \boldsymbol{\mathcal{R}}) = \Delta_{\text{tick}} \cdot \left\lceil \frac{c_0 \cdot \bar{s}_{\text{eff}}(t)^{\alpha(\boldsymbol{\mathcal{R}})} \cdot \sigma_{\text{micro}}(t)^{1 - \alpha(\boldsymbol{\mathcal{R}})}}{\Delta_{\text{tick}}} \cdot \mathcal{G}\big(\boldsymbol{\mathcal{R}}(t)\big) \right\rceil$$
+1. **Skala Niespodzianki Mikrostrukturalnej ($\sigma_{\text{micro}}(t){}$):**
+   Łączymy estymator zmienności zrealizowanej odporny na szum mikrostruktury (*Two-Scale / Pre-Averaged Realized Volatility* liczony na międzygiełdowym *Microprice* w oknach sub-sekundowych i kilku-sekundowych) z bieżącą dylatacją efektywnego spreadu $\bar{s}\sb{\text{eff}}(t)$:
+
+   $$\Delta p_{\text{base}}(t \mid \boldsymbol{\mathcal{R}}) = \Delta_{\text{tick}} \cdot \left\lceil \frac{c_0 \cdot \bar{s}\sb{\text{eff}}(t)^{\alpha(\boldsymbol{\mathcal{R}})} \cdot \sigma_{\text{micro}}(t)^{1 - \alpha(\boldsymbol{\mathcal{R}})}}{\Delta_{\text{tick}}} \cdot \mathcal{G}\big(\boldsymbol{\mathcal{R}}(t)\big) \right\rceil$$
+
    * W reżimie $\phi_{\text{cryst}}$ lub wysokim $\pi_{\text{pin}}$ funkcja modulująca $\mathcal{G}(\boldsymbol{\mathcal{R}}) \downarrow$ zagęszcza siatkę (np. `0.50–2.00 USD`), pozwalając widzieć *Sub-tick Pennying* i strukturę pojedynczych kolejek FIFO.
    * W reżimie $\phi_{\text{casc}}$ lub wysokim $\kappa_{\text{frag}}$ funkcja $\mathcal{G}(\boldsymbol{\mathcal{R}}) \uparrow$ rozszerza koszyki (np. `15–50 USD`), zapobiegając rozproszeniu rzadkiej książki na „pył” pojedynczych pustych ticków i grupując rozrzucone zlecenia obronne w realne strefy hamowania.
 
 2. **Siatka Teleskopowa z Zagęszczeniem Wokół Osobliwości (*Foveated Adaptive Mesh Refinement — AMR*):**
    Na wzór siatkówki oka oraz metod CFD, rozdzielczość nie musi być stała na całej osi ceny w tej samej milisekundzie!
-   $$\Delta p(p, t \mid \boldsymbol{\mathcal{R}}) = \Delta p_{\text{base}}(t \mid \boldsymbol{\mathcal{R}}) \cdot \frac{1 + \beta_{\text{dist}}(\boldsymbol{\mathcal{R}}) \cdot \frac{|p - P_{\text{mid}}(t)|}{\sigma_{\text{micro}}(t)}}{1 + \beta_{\text{mass}} \cdot \mathcal{S}_{\text{node}}(p, t)}$$
-   Bezpośrednio przy BBO siatka ma maksymalną ostrość, wraz z oddalaniem się od ceny płynnie grubieje, **ale w miejscach wykrytej dużej Ciemnej Masy, aktywnej Blizny lub dużego strike'a Gammy** ($\mathcal{S}_{\text{node}}(p,t) \gg 0$) automatycznie znów zagęszcza rozdzielczość!
+
+   $$\Delta p(p, t \mid \boldsymbol{\mathcal{R}}) = \Delta p_{\text{base}}(t \mid \boldsymbol{\mathcal{R}}) \cdot \frac{1 + \beta_{\text{dist}}(\boldsymbol{\mathcal{R}}) \cdot \frac{|p - P_{\text{mid}}(t)|}{\sigma_{\text{micro}}(t)}}{1 + \beta_{\text{mass}} \cdot \mathcal{S}\sb{\text{node}}(p, t)}$$
+
+   Bezpośrednio przy BBO siatka ma maksymalną ostrość, wraz z oddalaniem się od ceny płynnie grubieje, **ale w miejscach wykrytej dużej Ciemnej Masy, aktywnej Blizny lub dużego strike'a Gammy** ($\mathcal{S}\sb{\text{node}}(p,t) \gg 0$) automatycznie znów zagęszcza rozdzielczość!
 
 3. **Bezszwowa Zmiana Skali bez Artefaktów (*Dyadic Wavelet / Continuous Kernel Tree*):**
    Gdyby system po prostu zmieniał rozmiar kubełka z `5 USD` na `12 USD`, wszystkie pochodne głębokości w Wątku 3 doznawałyby sztucznych skoków przy zmianie reżimu. Rozwiązanie: przechowujemy gęstość płynności na **diadycznym drzewie przedziałowym** ($2^k \cdot \Delta_{\text{tick}}$ dla $k = 0, 1, \dots, 10$) i próbkujemy ją ciągłym jądrem wygładzającym o szerokości pasma $h(p, t \mid \boldsymbol{\mathcal{R}}) = \Delta p(p, t \mid \boldsymbol{\mathcal{R}})$. Zmiana reżimu działa wtedy jak płynny zoom optyczny obiektywu, bez zerowania stanów!
@@ -119,7 +133,7 @@ Klasyczny świecowy ATR jest bezużyteczny na sub-sekundach (miesza trend z szum
 ### 2.2. Asymetryczne Ważenie Odległości i Czasu Wygaszania — Osobno dla Bid i Ask!
 To jeden z najważniejszych elementów przewagi całego systemu. W ruchu kierunkowym lub pod presją inwentarza MM **strona atakowana (Downstream) i strona zostawiana w tyle (Upstream) podlegają zupełnie innej fizyce**:
 
-#### A. Przestrzenny Efekt Dopplera i Dyskonto Strachu (*Asymmetric Spatial Kernel* $K_{\text{space}}^{(s)}$ dla $s \in \{\text{Bid}, \text{Ask}\}$)
+#### A. Przestrzenny Efekt Dopplera i Dyskonto Strachu (*Asymmetric Spatial Kernel* $K_{\text{space}}^{(s)}$ dla $s \in \lbrace\text{Bid}, \text{Ask}\rbrace$)
 Rozważmy gwałtowny ruch spadkowy ($v_P < 0$, wysokie ciśnienie kinetyczne sprzedaży, ujemna Gamma):
 * **Strona Bid (pod ostrzałem / Downstream):**
   1. Poziom oddalony o `60 USD` w dół jest w metrach cenowych daleko, ale **w oczekiwanym czasie pierwszego kontaktu (*First-Passage Time*) jest o ułamki sekundy stąd**! Horyzont widzenia po stronie Bid musi się **wydłużyć w głąb książki** (*efekt Dopplera w przód*).
@@ -128,40 +142,50 @@ Rozważmy gwałtowny ruch spadkowy ($v_P < 0$, wysokie ciśnienie kinetyczne spr
   1. Stare Aski zostawione `60 USD` wyżej oddalają się od ceny — ich natychmiastowy wpływ kinetyczny na bieżący tick maleje błyskawicznie (krótki horyzont przestrzenny w tył).
   2. Za to **nowe Aski pojawiające się `1–4 ticki` tuż nad uciekającą w dół ceną** (*Stepping-Down Absorption* / pogoń podaży za ceną) mają gigantyczną wagę informacyjną — to paliwo dociskające ruch!
 
-Matematycznie wagę przestrzenną na stronie $s \in \{\text{Bid}, \text{Ask}\}$ w odległości $\delta = |p - P_{\text{mid}}| > 0$ definiujemy przez **kierunkową długość zasięgu** $L_s(t \mid \boldsymbol{\mathcal{R}})$ oraz profil przeżywalności kontaktu:
+Matematycznie wagę przestrzenną na stronie $s \in \lbrace\text{Bid}, \text{Ask}\rbrace$ w odległości $\delta = |p - P_{\text{mid}}| > 0$ definiujemy przez **kierunkową długość zasięgu** $L_s(t \mid \boldsymbol{\mathcal{R}})$ oraz profil przeżywalności kontaktu:
 
-$$W_{\text{space}}^{(s)}(\delta, t \mid \boldsymbol{\mathcal{R}}) = P_{\text{surv}}^{(s)}(\delta, t) \cdot \exp\!\left( -\frac{\delta}{L_0(\boldsymbol{\mathcal{R}}) \cdot \exp\big(\gamma_{\text{doppler}} \cdot u_s(t)\big)} \right)$$
+$$
+W_{\text{space}}^{(s)}(\delta, t \mid \boldsymbol{\mathcal{R}}) = P_{\text{surv}}^{(s)}(\delta, t) \cdot \exp\left( -\frac{\delta}{L_0(\boldsymbol{\mathcal{R}}) \cdot \exp\big(\gamma_{\text{doppler}} \cdot u_s(t)\big)} \right)
+$$
 
 gdzie $u_{\text{Bid}}(t) = -\frac{v_{\text{eff}}(t)}{\sigma_{\text{micro}}(t)}$ oraz $u_{\text{Ask}}(t) = +\frac{v_{\text{eff}}(t)}{\sigma_{\text{micro}}(t)}$ jest kierunkową liczbą Macha ruchu ceny (z uwzględnieniem dryfu z Wątku 3 i akceleracji kaskady z Wątku 4). Gdy cena spada ($v_{\text{eff}} < 0$), zasięg patrzenia w dół $L_{\text{Bid}}$ eksponencjalnie rośnie, a zasięg patrzenia w górę $L_{\text{Ask}}$ kurczy się do bezpośredniego sąsiedztwa pogoni!
 
 #### B. Rozszczepione Zegary Czasu Wygaszania (*Bifurcated Bid/Ask Hazard Clocks* $\tau_{\text{Bid}} \neq \tau_{\text{Ask}}$)
 Zamiast stałego wygaszania wykładniczego $e^{-\lambda \Delta t}$ w sekundach zegarowych, strona Bid i strona Ask mają **osobne wewnętrzne zegary biologiczne (całki hazardu dezaktualizacji)**:
 
-$$W_{\text{time}}^{(s)}(t_0, t) = \exp\!\left( -\int_{t_0}^{t} \lambda_{\text{decay}}^{(s)}\big(\boldsymbol{\mathcal{R}}(\xi)\big)\, d\xi \right)$$
+$$
+W_{\text{time}}^{(s)}(t_0, t) = \exp\left( -\int_{t_0}^{t} \lambda_{\text{decay}}^{(s)}\big(\boldsymbol{\mathcal{R}}(\xi)\big)\thinspace d\xi \right)
+$$
 
 gdzie stopa starzenia informacji na stronie $s$ rozkłada się na trzy składowe:
 
-$$\lambda_{\text{decay}}^{(s)}(t) = \lambda_{\text{base}}(\boldsymbol{\mathcal{R}}) + \alpha_{\text{tox}} \cdot \text{Tox}_s(t) + \alpha_{\text{approach}} \cdot \max\big(0, -s_{\text{sign}} \cdot v_{\text{eff}}(t)\big) \cdot \mathcal{H}_{\text{pull}}^{(s)}(t)$$
+$$
+\lambda_{\text{decay}}^{(s)}(t) = \lambda_{\text{base}}(\boldsymbol{\mathcal{R}}) + \alpha_{\text{tox}} \cdot \text{Tox}\sb{s}(t) + \alpha_{\text{approach}} \cdot \max\big(0, -s_{\text{sign}} \cdot v_{\text{eff}}(t)\big) \cdot \mathcal{H}\sb{\text{pull}}^{(s)}(t)
+$$
 
 (gdzie $s_{\text{sign}} = +1$ dla Bid, $-1$ dla Ask).
-Co to robi fizycznie w silnym spadku ($v_{\text{eff}} \ll 0$, wysoka toksyczność uderzeń w Bid $\text{Tox}_{\text{Bid}} \gg 0$)?
+Co to robi fizycznie w silnym spadku ($v_{\text{eff}} \ll 0$, wysoka toksyczność uderzeń w Bid $\text{Tox}\sb{\text{Bid}} \gg 0$)?
 * **Dla strony Bid:** $\lambda_{\text{decay}}^{\text{Bid}}$ rośnie `10–30x`! Obserwacja ściany Bid sprzed `4 sekund` staje się bezwartościowa — w kaskadzie liczy się tylko to, co przetrwało ostatnie `150–300 ms`.
-* **Dla strony Ask (nienaruszonej wyżej):** $\text{Tox}_{\text{Ask}} \approx 0$ i człon zbliżania wynosi zero, więc $\lambda_{\text{decay}}^{\text{Ask}}$ pozostaje niskie! **Podażowy sufit / iceberg Ask, od którego zaczął się spadek, NIE został skonsumowany, więc system pamięta go znacznie dłużej**, podczas gdy pamięć po stronie rozjeżdżanych Bidów odświeża się w trybie ultrakrótkim!
+* **Dla strony Ask (nienaruszonej wyżej):** $\text{Tox}\sb{\text{Ask}} \approx 0$ i człon zbliżania wynosi zero, więc $\lambda_{\text{decay}}^{\text{Ask}}$ pozostaje niskie! **Podażowy sufit / iceberg Ask, od którego zaczął się spadek, NIE został skonsumowany, więc system pamięta go znacznie dłużej**, podczas gdy pamięć po stronie rozjeżdżanych Bidów odświeża się w trybie ultrakrótkim!
 
 ### 2.3. Adaptacyjna Normalizacja Wielkości: Zdolność Absorpcyjna zamiast Stałych `BTC`
 Odrzucamy stałe progi typu „duże zlecenie = 50 BTC”. Wprowadzamy trzy bezwymiarowe jednostki masy dynamicznej:
 
 1. **Jednostka Przebicia Ośrodka (*Absorptive Capacity Unit — ACU*, osobno w górę i w dół!):**
    Mierzymy realną (oczyszczoną z iluzji w W1 i uzupełnioną o Ciemną Masę z W2 oraz hedging Gammy z W4) zdolność absorpcyjną rynku w paśmie jednego reżimowego odchylenia zmiennościowego $\Sigma_{\mathcal{R}}(t)$:
-   $$\mathcal{C}_{\text{abs}}^{(s)}(t) = \int_{0}^{\Sigma_{\mathcal{R}}(t)} \Big( Q_{\text{sticky}}^{(s)}(\delta, t) + \widehat{M}_{\text{dark}}^{(s)}(\delta, t) + M_{\text{GEX}}^{(s)}(\delta, t) \Big) d\delta$$
+
+   $$\mathcal{C}\sb{\text{abs}}^{(s)}(t) = \int_{0}^{\Sigma_{\mathcal{R}}(t)} \Big( Q_{\text{sticky}}^{(s)}(\delta, t) + \widehat{M}\sb{\text{dark}}^{(s)}(\delta, t) + M_{\text{GEX}}^{(s)}(\delta, t) \Big) d\delta$$
+
    Każdy wolumen $Q$ (ściana, sweep, iceberg) normalizujemy jako:
-   $$\widetilde{Q}^{(s)}(t) = \frac{Q}{\mathcal{C}_{\text{abs}}^{(s)}(t)}$$
+
+   $$\widetilde{Q}^{(s)}(t) = \frac{Q}{\mathcal{C}\sb{\text{abs}}^{(s)}(t)}$$
+
    **Interpretacja fizyczna jest niezmiennicza w każdym reżimie:** $\widetilde{Q}^{(\text{Bid})} = 1.2$ oznacza *„ta paczka ma masę wystarczającą do przebicia 120% realnej i ukrytej obrony w całym bieżącym paśmie zmienności”* — niezależnie od tego, czy w danej minucie odpowiada to `14 BTC` w niedzielnej próżni, czy `380 BTC` podczas otwarcia Wall Street!
 
 2. **Jednostka Przepływu Metabolicznego (*Clean Metabolic Flow Ratio*):**
    Strumienie w czasie (`BTC/s`, `USD/min` dla algorytmów TWAP/POV z Wątku 2 i delty z Wątku 3) dzielimy przez **oczyszczony metabolizm kierunkowy** $\Phi_{\text{clean}}(t) = \Phi_{\text{total}}(t) \cdot (1 - d_{\text{mask}}(t))$ (po odjęciu szumu arbitrażu bazy i par zero-fee z Wątku 4).
 
-3. **Dynamiczny Skalar Wpływu Kyle'a ($\Lambda_{\text{eff}}^{(s)}(t)$):**
+3. **Dynamiczny Skalar Wpływu Kyle'a ($\Lambda_{\text{eff}}^{(s)}(t){}$):**
    Przelicza wolumen bezpośrednio na oczekiwane przesunięcie ceny w jednostkach $\sigma_{\text{micro}}(t)$, wychwytując momenty, w których nawet mały nominał wywołuje nieproporcjonalną dyslokację (wczesny sygnał ukrytej próżni).
 
 ---
@@ -178,12 +202,12 @@ Blizna to zatem **trwały defekt równowagi kapitałowej rzutowany na oś ceny**
 
 | Archetyp Blizny | Fizyka i defekt bilansowy | Sub-sekundowa sygnatura narodzin (Wątki 1–4) |
 | :--- | :--- | :--- |
-| **1. Rozdarcie Próżniowe (*Vacuum Tear & MM Overhang*)** | Gwałtowny przelot ceny przez pustą strefę (np. po *Flippingu* #3 lub *Phantom Pull* #2). Przemieszczenie ceny bez obustronnego handlu zostawia MM z niezhedgowanym towarem i luką wyceny. | Ekstremalna dywergencja kinematyczna (W3): bardzo wysokie $\|\dot{P}\|$ przy minimalnej gęstości przehandlowanego wolumenu na dolara $\frac{dV}{dp} \ll \rho_{\text{norm}}$ + skok *MM Inventory Unwind Skew* (W2). |
-| **2. Pułapka Uwięzionego Lewara (*Stranded Leveraged OI Scar*)** | Agresywne wejście lewara na wybiciu ($\Delta\text{OI} \gg 0$) spotyka ukrytą ścianę na Spocie i natychmiastowy zwrot w kształcie „V” bez spadku OI. Tłum zostaje pod wodą. | Skok $\Delta\text{OI}^+$ w wąskim paśmie $p_k$ + ostra dywergencja CVD Perp vs. Spot USD (W4) + szybka ucieczka ceny przy współczynniku retencji $\frac{\text{OI}_{\text{post}}}{\Delta\text{OI}_{\text{entry}}} \approx 1$. |
-| **3. Forteca Ciemnej Absorpcji (*Unfinished Dark Fortress*)** | Wieloryb pasywnie pochłonął potężny ostrzał agresorów (iceberg, poduszka strefowa lub snajper IOC), po czym cena odbiła zanim jego zlecenie nadrzędne uległo wyczerpaniu. | Ekstremalna lepkość absorpcyjna $\frac{\|\dot{\text{CVD}}\|}{\|\dot{P}\| + \epsilon} \to \infty$ + potwierdzone samowzbudzenie dolewek Hawkesa przy **niskim** indeksie *Iceberg Depletion Hazard* (W2). |
+| **1. Rozdarcie Próżniowe (*Vacuum Tear & MM Overhang*)** | Gwałtowny przelot ceny przez pustą strefę (np. po *Flippingu* #3 lub *Phantom Pull* #2). Przemieszczenie ceny bez obustronnego handlu zostawia MM z niezhedgowanym towarem i luką wyceny. | Ekstremalna dywergencja kinematyczna (W3): bardzo wysokie $\Vert\dot{P}\Vert$ przy minimalnej gęstości przehandlowanego wolumenu na dolara $\frac{dV}{dp} \ll \rho_{\text{norm}}$ + skok *MM Inventory Unwind Skew* (W2). |
+| **2. Pułapka Uwięzionego Lewara (*Stranded Leveraged OI Scar*)** | Agresywne wejście lewara na wybiciu ($\Delta\text{OI} \gg 0$) spotyka ukrytą ścianę na Spocie i natychmiastowy zwrot w kształcie „V” bez spadku OI. Tłum zostaje pod wodą. | Skok $\Delta\text{OI}^+$ w wąskim paśmie $p_k$ + ostra dywergencja CVD Perp vs. Spot USD (W4) + szybka ucieczka ceny przy współczynniku retencji $\frac{\text{OI}\sb{\text{post}}}{\Delta\text{OI}\sb{\text{entry}}} \approx 1$. |
+| **3. Forteca Ciemnej Absorpcji (*Unfinished Dark Fortress*)** | Wieloryb pasywnie pochłonął potężny ostrzał agresorów (iceberg, poduszka strefowa lub snajper IOC), po czym cena odbiła zanim jego zlecenie nadrzędne uległo wyczerpaniu. | Ekstremalna lepkość absorpcyjna $\frac{\Vert\dot{\text{CVD}}\Vert}{\Vert\dot{P}\Vert + \epsilon} \to \infty$ + potwierdzone samowzbudzenie dolewek Hawkesa przy **niskim** indeksie *Iceberg Depletion Hazard* (W2). |
 | **4. Urwana / Niedokończona Aukcja (*Truncated Extreme Auction*)** | Zwrot na samym ekstremum tickowym nastąpił bez naturalnego wygaszenia pędu i wyczerpania kolejki (np. przerwany impulsem z innej giełdy, klamrą arbitrażu lub odcięciem czasu), zostawiając nietknięte stopy o kilka ticków dalej. | Brak stożkowego zaniku wolumenu na ekstremalnym ticku $p_{\text{ext}}$ (wysoki obrót i niezerowa presja agresywna dokładnie w punkcie zawrócenia) + ocalały klaster płynności/stopów tuż za ekstremum. |
 | **5. Cmentarzysko Kaskadowe (*Liquidation Graveyard*)** | Strefa terminalna, w której lawina wymuszonych likwidacji (`forceOrder` + dyslokacja `mark`–`last`) została ostatecznie wchłonięta przez kapitał ostatniej szansy (*whales*). | Szczyt rozbieżności `markPrice - lastPrice` + kulminacja likwidacji i **gwałtowny spadek OI** ($\Delta\text{OI} \ll 0$, kapitulacja) + agresywne przejęcie inicjatywy przez czysty Spot USD. |
-| **6. Blizna Odpięcia Więzów (*Post-Pin Release Defect*)** | Poziom długotrwałego sztucznego trzymania ceny (*Corridor Pinning* #6 lub *0DTE Gamma Pin* #21), z którego cena wystrzeliła w sekundzie wygaśnięcia opcji lub settlementu fundingu. | Długa akumulacja ukrytej presji kierunkowej przy zerowej zmienności wokół $p_{\text{pin}}$, zakończona skokową ucieczką ceny skorelowaną z zegarem $\boldsymbol{\chi}_{\text{clock}}(t)$. |
+| **6. Blizna Odpięcia Więzów (*Post-Pin Release Defect*)** | Poziom długotrwałego sztucznego trzymania ceny (*Corridor Pinning* #6 lub *0DTE Gamma Pin* #21), z którego cena wystrzeliła w sekundzie wygaśnięcia opcji lub settlementu fundingu. | Długa akumulacja ukrytej presji kierunkowej przy zerowej zmienności wokół $p_{\text{pin}}$, zakończona skokową ucieczką ceny skorelowaną z zegarem $\boldsymbol{\chi}\sb{\text{clock}}(t)$. |
 
 ---
 
@@ -194,20 +218,22 @@ Kluczowy błąd klasycznego Price Action polega na traktowaniu każdego historyc
 ### 4.1. Potencjał Mikrostrukturalny typu Morse'a / Lennarda-Jonesa
 Zamiast binarnej etykiety „magnes albo bariera”, każda blizna $k$ o profilu przestrzennym $\mu_k(p)$ generuje wokół siebie **dwuskładnikowy potencjał oddziaływania** na dryf i lepkość ceny (przekazywany bezpośrednio do Wątku 6):
 
-$$U_k^{(s_{\text{dir}})}(p, t) = M_k(t) \cdot \Big( \underbrace{-\mathcal{A}_k^{(s_{\text{dir}})}(t) \cdot \mathcal{K}_{\text{long}}\!\left(\frac{|p - \bar{p}_k|}{L_{\text{pull}}}\right)}_{\text{Składowa przyciągająca (Magnes dalekiego zasięgu)}} + \underbrace{\mathcal{B}_k^{(s_{\text{dir}})}(t) \cdot \mathcal{K}_{\text{short}}\!\left(\frac{|p - \bar{p}_k|}{w_k}\right)}_{\text{Składowa odpychająca (Bariera kontaktowa)}} \Big)$$
+$$
+U_k^{(s_{\text{dir}})}(p, t) = M_k(t) \cdot \Big( \underbrace{-\mathcal{A}\sb{k}^{(s_{\text{dir}})}(t) \cdot \mathcal{K}\sb{\text{long}}\left(\frac{|p - \bar{p}\sb{k}|}{L_{\text{pull}}}\right)}\sb{\text{Składowa przyciągająca (Magnes dalekiego zasięgu)}} + \underbrace{\mathcal{B}\sb{k}^{(s_{\text{dir}})}(t) \cdot \mathcal{K}\sb{\text{short}}\left(\frac{|p - \bar{p}\sb{k}|}{w_k}\right)}\sb{\text{Składowa odpychająca (Bariera kontaktowa)}} \Big)
+$$
 
-gdzie $s_{\text{dir}} \in \{\downarrow, \uparrow\}$ oznacza kierunek nadchodzenia ceny, $\mathcal{A}_k \ge 0$ to ładunek atraktora, a $\mathcal{B}_k \ge 0$ to twardość bariery. Zauważ, jak elegancko opisuje to **trzy fundamentalne zachowania rynku**:
-1. **Czysty Magnes / Studnia Potencjału ($\mathcal{A}_k \gg 0, \mathcal{B}_k \approx 0$, polaryzacja $\Pi_k \to -1$):** przyciąga cenę z daleka i wciąga ją do wnętrza strefy, powodując mielenie i wypełnianie luki (np. *Rozdarcie Próżniowe*).
-2. **Twarda Bariera / Zatruta Ziemia ($\mathcal{A}_k \approx 0, \mathcal{B}_k \gg 0$, polaryzacja $\Pi_k \to +1$):** brak przyciągania, ale potężny mur lepkości i kontrataku w momencie dotknięcia (np. *Forteca Ciemnej Absorpcji* lub *Cmentarzysko Kaskadowe*).
-3. **Pułapka Płynnościowa (*Liquidity Trap / Stop-Run Reversal*: $\mathcal{A}_k > 0$ ORAZ $\mathcal{B}_k > 0$ przesunięte o $\delta p$!):** np. *Urwana Aukcja* z nietkniętym klastrem Stop-Lossów leżąca bezpośrednio przed *Fortecą Wieloryba*! Z daleka poziom działa jak **magnes** (algorytmy drapieżne ciągną cenę po łatwe stopy), a dokładnie w milisekundzie wybrania stopów uderza o twardą barierę $\mathcal{B}_k$ i gwałtownie zawraca (*Engineered Stop-Run* #16)!
+gdzie $s_{\text{dir}} \in \lbrace\downarrow, \uparrow\rbrace$ oznacza kierunek nadchodzenia ceny, $\mathcal{A}\sb{k} \ge 0$ to ładunek atraktora, a $\mathcal{B}\sb{k} \ge 0$ to twardość bariery. Zauważ, jak elegancko opisuje to **trzy fundamentalne zachowania rynku**:
+1. **Czysty Magnes / Studnia Potencjału ($\mathcal{A}\sb{k} \gg 0, \mathcal{B}\sb{k} \approx 0$, polaryzacja $\Pi_k \to -1$):** przyciąga cenę z daleka i wciąga ją do wnętrza strefy, powodując mielenie i wypełnianie luki (np. *Rozdarcie Próżniowe*).
+2. **Twarda Bariera / Zatruta Ziemia ($\mathcal{A}\sb{k} \approx 0, \mathcal{B}\sb{k} \gg 0$, polaryzacja $\Pi_k \to +1$):** brak przyciągania, ale potężny mur lepkości i kontrataku w momencie dotknięcia (np. *Forteca Ciemnej Absorpcji* lub *Cmentarzysko Kaskadowe*).
+3. **Pułapka Płynnościowa (*Liquidity Trap / Stop-Run Reversal*: $\mathcal{A}\sb{k} > 0$ ORAZ $\mathcal{B}\sb{k} > 0$ przesunięte o $\delta p$!):** np. *Urwana Aukcja* z nietkniętym klastrem Stop-Lossów leżąca bezpośrednio przed *Fortecą Wieloryba*! Z daleka poziom działa jak **magnes** (algorytmy drapieżne ciągną cenę po łatwe stopy), a dokładnie w milisekundzie wybrania stopów uderza o twardą barierę $\mathcal{B}\sb{k}$ i gwałtownie zawraca (*Engineered Stop-Run* #16)!
 
-### 4.2. Cztery Niezmienniki Rozstrzygające Polaryzację ($\Pi_k = \frac{\mathcal{B}_k - \mathcal{A}_k}{\mathcal{B}_k + \mathcal{A}_k + \epsilon} \in [-1, +1]$)
+### 4.2. Cztery Niezmienniki Rozstrzygające Polaryzację ($\Pi_k = \frac{\mathcal{B}\sb{k} - \mathcal{A}\sb{k}}{\mathcal{B}\sb{k} + \mathcal{A}\sb{k} + \epsilon} \in [-1, +1]$)
 
 Po czym matematycznie odróżnić Magnes od Bariery już w chwili narodzin blizny oraz w trakcie jej życia?
 
 1. **Znak Rezerwy Obrony (*Reserve Survival vs. Hollow Depletion* z Wątku 2):**
-   * Jeśli poziom przetrwał przy niskim *Depletion Hazard* (dolewki iceberga nie zwalniały, lub obrońca przesunął ścianę o tick za uciekającą ceną — *Stepping-Up/Down*) → **Twarda Bariera ($\mathcal{B}_k \uparrow$)** (instytucja ma niedokończony, aktywny limit).
-   * Jeśli poziom formalnie wytrzymał jako *Hollow Wall Survival* (#12 — rezerwa pod wodą wydrenowana niemal do zera, wydłużający się czas reakcji dolewek) albo powstał przez *Vacuum Tear* (brak przehandlowanej masy) → **Magnes / Cel Przebicia ($\mathcal{A}_k \uparrow, \mathcal{B}_k \to 0$)**.
+   * Jeśli poziom przetrwał przy niskim *Depletion Hazard* (dolewki iceberga nie zwalniały, lub obrońca przesunął ścianę o tick za uciekającą ceną — *Stepping-Up/Down*) → **Twarda Bariera ($\mathcal{B}\sb{k} \uparrow$)** (instytucja ma niedokończony, aktywny limit).
+   * Jeśli poziom formalnie wytrzymał jako *Hollow Wall Survival* (#12 — rezerwa pod wodą wydrenowana niemal do zera, wydłużający się czas reakcji dolewek) albo powstał przez *Vacuum Tear* (brak przehandlowanej masy) → **Magnes / Cel Przebicia ($\mathcal{A}\sb{k} \uparrow, \mathcal{B}\sb{k} \to 0$)**.
 
 2. **Znak Przepływu Open Interest i Transferu Własności (Wątek 4):**
    * **$\Delta\text{OI} \ll 0$ (Kapitulacja / Cmentarzysko Likwidacji) + akumulacja Spot USD:** słabe lewarowane ręce zostały już wyzerowane, a towar przeszedł w silne, nielewarowane ręce po świetnej cenie bazowej. Dla kolejnej fali spadkowej to **Zatruta Ziemia / Bariera ($\Pi_k \to +1$)**.
@@ -216,11 +242,11 @@ Po czym matematycznie odróżnić Magnes od Bariery już w chwili narodzin blizn
      * Gdy natomiast tuż za poziomem uwięzionego lewara leży ich skoncentrowany próg likwidacji ($P_{\text{cascade}}$ z W4), z perspektywy drapieżnego sweepu strefa ta staje się **silnym Magnesem akceleracyjnym ($\Pi_k \to -1$)**!
 
 3. **Wektor Przekoszenia Inwentarza MM (*Aggregate MM Inventory Unwind Skew* z Wątku 2):**
-   * Jeżeli po gwałtownym ruchu przez próżnię zagregowany skew kwotowań MM wskazuje na przeciążenie inwentarzem w stronę dawnego poziomu $p_k$, market makerzy aktywnie „ciągną” mikro-cenę z powrotem ku $p_k$, aby zrzucić niezhedgowany nawis → **aktywny Magnes ($\mathcal{A}_k \uparrow$)**.
+   * Jeżeli po gwałtownym ruchu przez próżnię zagregowany skew kwotowań MM wskazuje na przeciążenie inwentarzem w stronę dawnego poziomu $p_k$, market makerzy aktywnie „ciągną” mikro-cenę z powrotem ku $p_k$, aby zrzucić niezhedgowany nawis → **aktywny Magnes ($\mathcal{A}\sb{k} \uparrow$)**.
 
 4. **Telemetria Żywego Podtrzymania na Odległość (*Live Tether Telemetry*):**
    Nawet gdy cena jest `400 USD` od blizny $p_k$, nie polegamy wyłącznie na zamrożonej historii! Sprawdzamy ciągłe sygnały podtrzymania w tle:
-   * Czy na referencyjnych giełdach pełnego L3 (Coinbase/Bitstamp/Kraken) duże spoczynkowe `order_id` z momentu narodzin blizny nadal fizycznie wiszą w głębokiej książce na $p_k$? (Tak → twardość $\mathcal{B}_k$ potwierdzona na żywo!).
+   * Czy na referencyjnych giełdach pełnego L3 (Coinbase/Bitstamp/Kraken) duże spoczynkowe `order_id` z momentu narodzin blizny nadal fizycznie wiszą w głębokiej książce na $p_k$? (Tak → twardość $\mathcal{B}\sb{k}$ potwierdzona na żywo!).
    * Czy na rynku opcji wokół strike'a $\approx p_k$ utrzymuje się dodatni lub ujemny GEX?
    * Czy *MM Inventory Skew* zdążył się już wyzerować w międzyczasie? (Jeśli tak → dawny magnes próżniowy traci siłę przyciągania, zanim cena do niego wróci!).
 
@@ -232,13 +258,15 @@ Po czym matematycznie odróżnić Magnes od Bariery już w chwili narodzin blizn
 Aby na rynku 24/7 nie zaśmiecić wykresu setkami linii, blizna rodzi się wyłącznie po przejściu przez podwójny filtr:
 
 1. **Sito Ogonowe Generalized Pareto (Peaks-Over-Threshold w jednostkach Reżimu):**
-   Każde zdarzenie kandydujące oceniamy bezwymiarową **Energią Dyslokacji Strukturalnej** $E_{\text{birth}}$ (złożoną ze znormalizowanych w ACU wielkości z sekcji 2.3: skumulowanej pracy ciemnej absorpcji, deficytu gęstości wolumenu w próżni, uwięzionego $\Delta\text{OI}_{\text{ACU}}$ lub masy transferu likwidacyjnego).
+   Każde zdarzenie kandydujące oceniamy bezwymiarową **Energią Dyslokacji Strukturalnej** $E_{\text{birth}}$ (złożoną ze znormalizowanych w ACU wielkości z sekcji 2.3: skumulowanej pracy ciemnej absorpcji, deficytu gęstości wolumenu w próżni, uwięzionego $\Delta\text{OI}\sb{\text{ACU}}$ lub masy transferu likwidacyjnego).
    * Zamiast arbitralnego progu stosujemy kroczący model ogona **Generalized Pareto Distribution (GPD)** dla przekroczeń powyżej progu $u(\boldsymbol{\mathcal{R}})$:
+
      $$1 - F_{\text{GPD}}(E - u) = \left(1 + \xi(\boldsymbol{\mathcal{R}})\frac{E - u}{\beta(\boldsymbol{\mathcal{R}})}\right)^{-1/\xi(\boldsymbol{\mathcal{R}})}$$
+
    * Do rejestru Blizn przechodzą wyłącznie anomalie z ekstremalnego ogona rozkładu (np. kwantyl warunkowy $q \ge 0.998$ w skali mikro-zdarzeń, co zostawia na osi ceny tylko kilka najpotężniejszych strukturalnie stref na sesję).
 
 2. **Koalescencja Wassersteina i Trwałość Topologiczna (*1D Persistent Homology*):**
-   * Jeśli w pasie np. `96 420–96 465 USD` w ciągu kilku minut powstają 4 mikro-blizny tego samego znaku, system nie tworzy 4 osobnych kresek, lecz łączy je w jeden ciągły **rozkład gęstości masy pamięciowej** $M_k(t)\,\mu_k(p)$ ( ze środkiem masy $\bar{p}_k$, szerokością strefy $w_k$ i skośnością profilu!).
+   * Jeśli w pasie np. `96 420–96 465 USD` w ciągu kilku minut powstają 4 mikro-blizny tego samego znaku, system nie tworzy 4 osobnych kresek, lecz łączy je w jeden ciągły **rozkład gęstości masy pamięciowej** $M_k(t)\thinspace\mu_k(p)$ ( ze środkiem masy $\bar{p}\sb{k}$, szerokością strefy $w_k$ i skośnością profilu!).
    * Na wypadkowym krajobrazie potencjału $U_{\text{scars}}(p, t)$ liczymy **trwałość topologiczną** (*topological persistence* — głębokość studni lub wysokość bariery względem sąsiednich lokalnych ekstremów). Zostają tylko struktury o prominencji przekraczającej bieżący poziom energii kinetycznej szumu reżimowego.
 
 ### 5.2. Czterokanałowe Równanie Różniczkowe Rozładowywania Masy Pamięciowej $M_k(t)$
@@ -246,35 +274,43 @@ Klasyczne zanikanie wykładnicze ze stałym czasem półtrwania ($e^{-\lambda t}
 
 Ewolucję masy pamięciowej $M_k(t)$ (startującej z $M_k(t_0) = E_{\text{birth}}$) opisujemy równaniem z czterema fizycznymi kanałami drenażu:
 
-$$dM_k(t) = -\Big( \Gamma_{\text{meta}}^{(k)}(t) + \Gamma_{\text{macro}}^{(k)}(t) + \Gamma_{\text{remote}}^{(k)}(t) \Big) M_k(t)\,dt - d\mathcal{W}_{\text{contact}}^{(k)}(t)$$
+$$
+dM_k(t) = -\Big( \Gamma_{\text{meta}}^{(k)}(t) + \Gamma_{\text{macro}}^{(k)}(t) + \Gamma_{\text{remote}}^{(k)}(t) \Big) M_k(t)\thinspace dt - d\mathcal{W}\sb{\text{contact}}^{(k)}(t)
+$$
 
 Rozpiszmy fizykę każdego z czterech członów:
 
 1. **Kanał 1 — Ułamkowy Rozpad w Zegarze Metabolicznym ($\Gamma_{\text{meta}}^{(k)}$ — prawo Mittag-Lefflera / potęgowe):**
-   * Czas nie płynie w sekundach UTC, lecz w **skumulowanym obrocie organicznym** $d\tau_{\text{mkt}} = \Phi_{\text{clean}}(t)\,dt$ (przez spokojny weekend pamięć rynku zamraża się naturalnie, a w szczycie sesji USA płynie 8x szybciej).
+   * Czas nie płynie w sekundach UTC, lecz w **skumulowanym obrocie organicznym** $d\tau_{\text{mkt}} = \Phi_{\text{clean}}(t)\thinspace dt$ (przez spokojny weekend pamięć rynku zamraża się naturalnie, a w szczycie sesji USA płynie 8x szybciej).
    * Zamiast stałej stopy hazardu stosujemy malejącą w czasie stopę hiperboliczną $\Gamma_{\text{meta}}^{(k)}(t) = \frac{\alpha}{\tau_0 + (\tau_{\text{mkt}}(t) - \tau_{\text{mkt}}(t_0))} \frac{d\tau_{\text{mkt}}}{dt}$, co daje **ciężkoogonowe wygaszanie potęgowe / typu Mittag-Lefflera**: świeży szum odpada szybko, ale ocalały rdzeń strukturalny zachowuje długą pamięć asymptotyczną.
 
 2. **Kanał 2 — Amnezja Przejścia Fazowego Makro ($\Gamma_{\text{macro}}^{(k)}$):**
-   * Jeżeli rynek przechodzi gwałtowny wstrząs strukturalny (duża odległość zmiany reżimu oraz oddalenie ceny $|P(t) - \bar{p}_k| \gg L_{\text{macro}}$ połączone z wymianą dużej frakcji globalnego Open Interest), stare mikro-blizny z poprzedniego reżimu cenowego tracą aktualność bilansową:
-     $$\Gamma_{\text{macro}}^{(k)}(t) = \eta_{\text{shift}} \cdot \frac{\left|\Delta\text{OI}_{\text{turnover}}(t)\right|}{\text{OI}_{\text{total}}(t)} \cdot \tanh\!\left(\frac{|P(t) - \bar{p}_k|}{\Lambda_{\text{horizon}}}\right)^2$$
+   * Jeżeli rynek przechodzi gwałtowny wstrząs strukturalny (duża odległość zmiany reżimu oraz oddalenie ceny $|P(t) - \bar{p}\sb{k}| \gg L_{\text{macro}}$ połączone z wymianą dużej frakcji globalnego Open Interest), stare mikro-blizny z poprzedniego reżimu cenowego tracą aktualność bilansową:
+
+     $$\Gamma_{\text{macro}}^{(k)}(t) = \eta_{\text{shift}} \cdot \frac{\left|\Delta\text{OI}\sb{\text{turnover}}(t)\right|}{\text{OI}\sb{\text{total}}(t)} \cdot \tanh\left(\frac{|P(t) - \bar{p}\sb{k}|}{\Lambda_{\text{horizon}}}\right)^2$$
+
    * Gdy cały rynek wymienił `40%` swojego Open Interest `4 000 USD` wyżej, drobna lokalna blizna sprzed trzech dni ulega przyspieszonej amnezji.
 
 3. **Kanał 3 — Zdalne Rozładowanie Bilansu BEZ Powrotu Ceny! ($\Gamma_{\text{remote}}^{(k)}$ — unikalna przewaga!):**
    To zjawisko, którego nie widzi żadne klasyczne narzędzie Volume Profile / Market Profile: **blizna może umrzeć na odległość, zanim wykres do niej wróci!**
    * *Przykład 1 (Zdalna śmierć blizny uwięzionego lewara):* Longi uwięzione na `98 000 USD` nie doczekały powrotu ceny, bo podczas spadku na `93 500 USD` wystąpiła kaskada likwidacji ($\Delta\text{OI} \ll 0$ pasujące do szacowanego progu ich lewara z Wątku 4). Skoro ich pozycje zostały właśnie przymusowo zamknięte `4 500 USD` niżej, **nawis podażowy *breakeven* na `98 000 USD` przestał istnieć!**
-   * *Przykład 2 (Zdalne zhedgowanie MM):* Przeciążeni MM rozładowali swój *Inventory Skew* w ciągu 30 minut przez transakcje blokowe RFQ i programy TWAP na niższych poziomach → blizna próżniowa traci ładunek magnetyczny $\mathcal{A}_k$.
+   * *Przykład 2 (Zdalne zhedgowanie MM):* Przeciążeni MM rozładowali swój *Inventory Skew* w ciągu 30 minut przez transakcje blokowe RFQ i programy TWAP na niższych poziomach → blizna próżniowa traci ładunek magnetyczny $\mathcal{A}\sb{k}$.
    * *Przykład 3 (Wygaśnięcie więzu):* Wybicie godziny `08:00 UTC` kasuje masę blizny opartej na wygasającym 0DTE GEX, a jawne anulowanie głębokiego zlecenia w L3 zmniejsza masę bariery pasywnej.
 
-4. **Kanał 4 — Nieliniowa Praca Kontaktu podczas Częściowych Retestów ($d\mathcal{W}_{\text{contact}}^{(k)}$: Leczenie, Zmęczenie Materiału, Hartowanie i Inwersja!):**
+4. **Kanał 4 — Nieliniowa Praca Kontaktu podczas Częściowych Retestów ($d\mathcal{W}\sb{\text{contact}}^{(k)}$: Leczenie, Zmęczenie Materiału, Hartowanie i Inwersja!):**
    Gdy cena faktycznie wraca i wchodzi w strefę blizny $\Omega_k$ ($\mu_k(P(t)) > 0$), rozładowanie zależy od **typu blizny i mikrostruktury samego kontaktu**:
    * **Dla Magnesu Próżniowego / Niedokończonej Aukcji (*Leczenie luki przez obustronną akceptację*):**
      Sam kolejny szybki przelot w jedną stronę NIE leczy próżni! Próżnię rozładowuje dopiero **zbilansowany, dwustronny obrót rotacyjny** (akceptacja ceny wewnątrz strefy):
-     $$d\mathcal{W}_{\text{heal}}^{(k)}(t) = \kappa_{\text{heal}} \int_{\Omega_k} \mu_k(p) \cdot \min\!\big(d\widetilde{V}_{\text{buy}}(p, t),\; d\widetilde{V}_{\text{sell}}(p, t)\big)$$
+
+     $$d\mathcal{W}\sb{\text{heal}}^{(k)}(t) = \kappa_{\text{heal}} \int_{\Omega_k} \mu_k(p) \cdot \min\big(d\widetilde{V}\sb{\text{buy}}(p, t),\thickspace d\widetilde{V}\sb{\text{sell}}(p, t)\big)$$
+
    * **Dla Bariery Absorpcyjnej (*Zmęczenie Materiału vs. Hartowanie*):**
      Podczas $n$-tego retestu mierzymy bilans między pracą uderzających agresorów a świeżą odpowiedzią ciemnej masy obrońcy:
-     $$d\mathcal{W}_{\text{barrier}}^{(k)}(t) = \kappa_{\text{erode}} \, d\widetilde{V}_{\text{attack}}(t) \cdot \Big(1 - \mathcal{R}_{\text{refill}}(t)\Big) + \kappa_{\text{pen}} \, d\Big(\max \text{Penetration}_k(t)\Big) - \kappa_{\text{reload}} \, d\widetilde{M}_{\text{fresh\_dark}}(t)$$
-     * **Erozja / Zmęczenie materiału ($d\mathcal{W}_{\text{barrier}} > 0$):** każdy kolejny retest wbija się o kilka ticków głębiej w strefę ($\max\text{Penetration} \uparrow$), a współczynnik odnawiania dolewek $\mathcal{R}_{\text{refill}}$ spada (ściana zamienia się w wydmuszkę *Hollow Wall*). Masa $M_k(t)$ maleje — gdy spadnie poniżej progu krytycznego $M_{\text{crit}}$, w Wątku 6 prawdopodobieństwo $P_{\text{break}}$ wystrzeliwuje nieliniowo!
-     * **Hartowanie Bariery ($d\mathcal{W}_{\text{barrier}} < 0$, wzmocnienie ujemnym rozładowaniem!):** na kontakcie wieloryb **dokłada świeżą ciemną płynność** (odpala kontratak snajpera IOC, pojawia się nowy iceberg i uwięziony zostaje świeży lewar atakujących). Masa $M_k(t)$ **rośnie** zamiast maleć!
+
+     $$d\mathcal{W}\sb{\text{barrier}}^{(k)}(t) = \kappa_{\text{erode}} \thinspace d\widetilde{V}\sb{\text{attack}}(t) \cdot \Big(1 - \mathcal{R}\sb{\text{refill}}(t)\Big) + \kappa_{\text{pen}} \thinspace d\Big(\max \text{Penetration}\sb{k}(t)\Big) - \kappa_{\text{reload}} \thinspace d\widetilde{M}\sb{\text{fresh\textunderscore dark}}(t)$$
+
+     * **Erozja / Zmęczenie materiału ($d\mathcal{W}\sb{\text{barrier}} > 0$):** każdy kolejny retest wbija się o kilka ticków głębiej w strefę ($\max\text{Penetration} \uparrow$), a współczynnik odnawiania dolewek $\mathcal{R}\sb{\text{refill}}$ spada (ściana zamienia się w wydmuszkę *Hollow Wall*). Masa $M_k(t)$ maleje — gdy spadnie poniżej progu krytycznego $M_{\text{crit}}$, w Wątku 6 prawdopodobieństwo $P_{\text{break}}$ wystrzeliwuje nieliniowo!
+     * **Hartowanie Bariery ($d\mathcal{W}\sb{\text{barrier}} < 0$, wzmocnienie ujemnym rozładowaniem!):** na kontakcie wieloryb **dokłada świeżą ciemną płynność** (odpala kontratak snajpera IOC, pojawia się nowy iceberg i uwięziony zostaje świeży lewar atakujących). Masa $M_k(t)$ **rośnie** zamiast maleć!
      * **Przebicie Strukturalne i Inwersja Polaryzacji (*Microstructure S/R Flip*):** jeżeli agresor całkowicie wydrenuje barierę ($M_k \to 0$) i przebije strefę $\Omega_k$ z silnym poślizgiem oraz przyrostem nowego $\Delta\text{OI}$ lub podążającą ścianą *Stepping-Up/Down*, stara bariera nie tyle znika, co **przebiegunowuje się** (dawny sufit obronny po kapitulacji obrońców rodzi w tym samym paśmie nową bliznę przeciwnego znaku dla ruchu powrotnego!).
 
 ---
@@ -282,10 +318,10 @@ Rozpiszmy fizykę każdego z czterech członów:
 ## 6. Bezpośrednie Sprzężenie Zwrotne z Całym Systemem (Most do Wątku 6 i 8)
 
 Zobacz, jak czysto te dwa moduły spinają architekturę „Rentgen Vision”:
-* **W dół (do Wątków 1–4):** Tensor Reżimu $\boldsymbol{\mathcal{R}}(t)$ dostarcza w czasie rzeczywistym bieżącą siatkę koszyków $\Delta p(p, t)$, asymetryczne jądra przestrzenne $W_{\text{space}}^{\text{Bid/Ask}}$, rozszczepione zegary wygaszania $\lambda_{\text{decay}}^{\text{Bid/Ask}}$ oraz mianowniki zdolności absorpcyjnej $\mathcal{C}_{\text{abs}}^{\text{Bid/Ask}}(t)$. Żaden moduł w Wątkach 1–4 nie musi już używać sztywnych stałych!
+* **W dół (do Wątków 1–4):** Tensor Reżimu $\boldsymbol{\mathcal{R}}(t)$ dostarcza w czasie rzeczywistym bieżącą siatkę koszyków $\Delta p(p, t)$, asymetryczne jądra przestrzenne $W_{\text{space}}^{\text{Bid/Ask}}$, rozszczepione zegary wygaszania $\lambda_{\text{decay}}^{\text{Bid/Ask}}$ oraz mianowniki zdolności absorpcyjnej $\mathcal{C}\sb{\text{abs}}^{\text{Bid/Ask}}(t)$. Żaden moduł w Wątkach 1–4 nie musi już używać sztywnych stałych!
 * **W górę (do Wątku 6 — Pola Prawdopodobieństwa):**
   * Tensor $\boldsymbol{\mathcal{R}}(t)$ parametryzuje globalne równanie ruchu ceny (dryf kierunkowy, anizotropową dyfuzję i intensywność skoków Hawkesa).
-  * Rejestr Aktywnych Blizn $\{(\Omega_k, \mu_k(p), M_k(t), \mathcal{A}_k^{\pm}(t), \mathcal{B}_k^{\pm}(t))\}$ tworzy na osi ceny **niemarkowowski krajobraz potencjału $U_{\text{scars}}(p, t)$**, który zagina chmurę dotarcia $P_{\text{reach}}(p, \tau)$ w stronę aktywnych magnesów, kotwiczy horyzonty wyczerpania fali $P_{\text{exhaustion}}(p, t)$ na twardych barierach i zasila bayesowski rozkład kontaktu ($P_{\text{bounce}}$ / $P_{\text{break}}$ / $P_{\text{pin}}$) aktualnym stopniem zmęczenia materiału $M_k(t) / M_k(t_0)$.
+  * Rejestr Aktywnych Blizn $\lbrace(\Omega_k, \mu_k(p), M_k(t), \mathcal{A}\sb{k}^{\pm}(t), \mathcal{B}\sb{k}^{\pm}(t))\rbrace$ tworzy na osi ceny **niemarkowowski krajobraz potencjału $U_{\text{scars}}(p, t)$**, który zagina chmurę dotarcia $P_{\text{reach}}(p, \tau)$ w stronę aktywnych magnesów, kotwiczy horyzonty wyczerpania fali $P_{\text{exhaustion}}(p, t)$ na twardych barierach i zasila bayesowski rozkład kontaktu ($P_{\text{bounce}}$ / $P_{\text{break}}$ / $P_{\text{pin}}$) aktualnym stopniem zmęczenia materiału $M_k(t) / M_k(t_0)$.
 * **Na ekran cTradera (Wątek 8 — Warstwa #12 *Scar Polarity Overlay* + HUD):** Trader widzi nie ślepe historyczne prostokąty, lecz żywe strefy o czytelnym znaku fizycznym (*Magnes* vs *Bariera* vs *Pułapka Stop-Run*) wraz z paskiem „naładowania kondensatora pamięci” ($M_k(t)/M_0$), który chudnie na oczach tradera podczas częściowych retestów albo gaśnie zdalnie, gdy uwięzione OI wykrwawi się na innym poziomie!
 
 ---

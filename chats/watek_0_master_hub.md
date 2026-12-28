@@ -3,6 +3,21 @@
 - **Data eksportu:** 2026-12-28
 - **Zakres:** Tury 1–8 (pełny, dosłowny zapis 1:1 bez kompresji kontekstu)
 
+> [!IMPORTANT]
+> **KLUCZOWA UWAGA (synchronizacja GitHub ↔ PC — formatowanie wzorów LaTeX):**
+> To repozytorium jest synchronizowane między **GitHubem** a **lokalnymi edytorami Markdown na PC** (Obsidian, VS Code, Typora, Pandoc itp.). Parser GitHub Flavored Markdown (GFM) uruchamia analizę podkreśleń (`_`), gwiazdek (`*`), ukośników (`\`) i nawiasów **przed** rendererem MathJax — dlatego nawet poprawny składniowo LaTeX potrafi rozpaść się na GitHubie po edycji lub `push`/`pull`.
+>
+> **Lista kontrolna przy każdym `push` / `pull`:**
+> - **Indeksy po nawiasach/klamrach w `$...$`:** unikaj `}_`, `)_`, `]_+` (GFM traktuje je jak kursywę `<em>`) — stosuj `\sb{...}` (np. `$\widehat{M}\sb{\text{dark}}$`, `$\mathbf{R}\sb{t}$`).
+> - **Gwiazdki w `$...$`:** zamiast `^*` i gołego `*` pisz `^{\ast}` i `\ast`.
+> - **Odstępy i znaki specjalne z ukośnikiem:** zamiast `\,`, `\;`, `\:`, `\{`, `\}`, `\|`, `\_` stosuj `\thinspace`, `\thickspace`, `\medspace`, `\lbrace`, `\rbrace`, `\Vert`, `\textunderscore`; usuwaj `\!` (GitHub zjada `\`, zostawiając `!`).
+> - **Nawiasy `)$)`:** jeśli wzór inline kończy się `)` bezpośrednio przed zamykającym `)` w tekście, dopisz pustą grupę `{}` (np. `($\sigma(t){}$)`).
+> - **Kursywa i tabele:** nie owijaj `$...$` pojedynczą kursywą `*...*` (zamknij i otwórz `*` wokół wzoru). W tabelach zamiast surowego `|` wewnątrz wzoru używaj `\lvert`, `\rvert`, `\mid`.
+> - **Wzory blokowe:** równania samodzielne zapisuj jako wielolinijkowe bloki `$$` (oddzielone pustymi liniami). Wewnątrz list punktowanych stosuj wcięty jednolinijkowy blok `   $$...$$` otoczony pustymi liniami.
+> - **Symbole waluty `$`:** kwoty i jednostki typu `` `$50k` ``, `` `$/min` `` zapisuj w backtickach (nigdy gołe `$` ani `\$`, bo GitHub łączy dwa dolary w jednej linii w wzór).
+> - **Wyjątki `\%`, `\&`, `\\` (uwaga przy edycji na PC!):** gdy wzór zawiera `%`, `&` lub łamanie wiersza macierzy `\\`, używamy składni GitHuba `` $`...`$ `` (inline) lub ogrodzonego bloku ```` ```math ```` (display), aby GFM nie uciął `\` i nie zamienił `%` w komentarz LaTeX. **Uwaga przy `pull` na PC:** Obsidian i część edytorów nie renderują natywnie `` $`...`$ `` ani ```` ```math ```` — przy lokalnej edycji takich linii **nie zamieniaj ich z powrotem na zwykłe `$...$` / `$$...$$`** przed `push`, bo wzory znów rozsypią się na GitHubie.
+> - **Weryfikacja przed `push`:** sprawdź renderowanie API GitHuba (`gh api /markdown -f mode=gfm -F text=@plik.md`). Pełna tabela zasad znajduje się w **Sekcji 8** pliku [`MASTER_HUB_Architektura_i_Ksiega_Zjawisk.md`](../MASTER_HUB_Architektura_i_Ksiega_Zjawisk.md).
+
 ---
 
 ## Tura 1 — Użytkownik
@@ -385,20 +400,22 @@ Pytałeś: *„Czy nie mogę tego obliczyć na podstawie tego, czy cena skonsumo
 
 Rozbijmy to na **trzy ścisłe przypadki geometryczne** dla ściany sprzedaży stojącej na poziomie $p_{wall}$ z wolumenem 50 BTC:
 
-1. **Przypadek 1: Cena nawet nie dotknęła poziomu ($p_{best\_ask} < p_{wall}$), a wolumen na $p_{wall}$ spada z 50 BTC do 5 BTC.**
+1. **Przypadek 1: Cena nawet nie dotknęła poziomu ($p_{best\textunderscore ask} < p_{wall}$), a wolumen na $p_{wall}$ spada z 50 BTC do 5 BTC.**
    * **Wniosek z samego L2:** 100% pewności — zaszło **wycofanie (Cancel = 45 BTC, Fill = 0)**. Żadna transakcja nie mogła zajść powyżej najlepszego Aska. Tu samo L2 wystarcza całkowicie.
-2. **Przypadek 2: Cena dochodzi do $p_{wall}$ ($p_{best\_ask} = p_{wall}$), wolumen spada z 50 BTC do 10 BTC, po czym cena odbija w dół (ściana „nie została skonsumowana”).**
+2. **Przypadek 2: Cena dochodzi do $p_{wall}$ ($p_{best\textunderscore ask} = p_{wall}$), wolumen spada z 50 BTC do 10 BTC, po czym cena odbija w dół (ściana „nie została skonsumowana”).**
    * **Ślepa plamka samego L2:** Widzisz ubytek 40 BTC i odbicie ceny, ale z samego L2 **nie da się rozstrzygnąć dwóch skrajnie różnych fizycznie zjawisk**:
      * *Scenariusz A (Potężna Absorpcja):* Agresorzy kupili rynkowo 40 BTC, rozbili się o mur, wyczerpali pęd i cena spadła (twardy sygnał obrony).
      * *Scenariusz B (Ucieczka + brak popytu):* Maker wycofał 39 BTC w ułamku sekundy ze strachu, kupiono tylko 1 BTC, a cena cofnęła się przypadkowo.
-3. **Przypadek 3: Cena przebija poziom ($p_{best\_bid} > p_{wall}$), a ściana 50 BTC znika.**
+3. **Przypadek 3: Cena przebija poziom ($p_{best\textunderscore bid} > p_{wall}$), a ściana 50 BTC znika.**
    * **Ślepa plamka samego L2:** Wygląda to jakby „cena skonsumowała ścianę”, ale w krypto w 8 na 10 przypadków dzieje się inaczej: gdy cena zbliża się na 1–2 ticki, algorytm wycofuje 48 BTC w 5 ms (*Phantom Pull*), a rynek przelatuje przez poziom po egzekucji zaledwie 2 BTC. Z samego L2 nie odróżnisz **przełamania realnego oporu 50 BTC** (ogromny wydatek energii agresora) od **wpadnięcia w otwartą próżnię 2 BTC**.
 
 **Rozwiązanie matematyczne:** Dołożenie strumienia `trade` zamyka równanie bilansu masy na każdym poziomie $p$ w dowolnym oknie $\Delta t$:
 
-$$\Delta V_{L2}(p, \Delta t) = V_{\text{net\_added/canceled}}(p, \Delta t) - V_{\text{traded}}(p, \Delta t)$$
+$$
+\Delta V_{L2}(p, \Delta t) = V_{\text{net\textunderscore added/canceled}}(p, \Delta t) - V_{\text{traded}}(p, \Delta t)
+$$
 
-Z tego równania odczytujemy z zerowym domysłem, ile dokładnie BTC zaabsorbowano ($V_{\text{traded}}$), a ile wycofano lub dołożono netto ($V_{\text{net\_added/canceled}}$) zarówno przed kontaktem, w trakcie kontaktu, jak i w momencie przebicia.
+Z tego równania odczytujemy z zerowym domysłem, ile dokładnie BTC zaabsorbowano ($V_{\text{traded}}$), a ile wycofano lub dołożono netto ($V_{\text{net\textunderscore added/canceled}}$) zarówno przed kontaktem, w trakcie kontaktu, jak i w momencie przebicia.
 
 ### C. Icebergi i ukryta płynność — podejście bezwzględne + Twoje podejście względne
 Twoja uwaga o porównaniu do **poziomów średniookresowych na rynku** trafia w sedno i pozwala zbudować **dwukanałowy detektor ukrytej płynności**, znacznie silniejszy niż klasyczna definicja podręcznikowa:
@@ -428,7 +445,7 @@ Zamiast odrzucać zjawiska trudne na krypto, przeformułowujemy ich matematykę 
 | Zjawisko | Dlaczego naiwne podejście zawodzi? | Nasze podejście matematyczne (źródło przewagi) |
 | :--- | :--- | :--- |
 | **Spoofing / Layering vs. Wycofanie MM** | Każde cofnięcie ściany traktuje jak manipulację, podczas gdy 80% anulowań to normalny *repricing* MM, gdy ruszył się indeks/inna giełda. | **Warunkowanie innowacją zewnętrzną:** Anulowanie jest neutralnym hedgingiem, jeśli współwystępuje ze zmianą `indexPrice` / innego rynku. Prawdziwy *deceptive spoofing* wyłapujemy wtedy, gdy jednostronny nawis L2 pojawia się i znika **bez zewnętrznego impulsu cenowego**, po uprzednim wypchnięciu Microprice i wykonaniu transakcji po przeciwnej stronie książki. |
-| **Ściany i Cost-to-Move** | Sumuje surowe BTC w L2 (w tym „dekoracyjną” płynność daleko od ceny, która ucieknie przed kontaktem). | **Rachunek przeżywalności płynności (*Survival-Weighted Depth*):** Każdy poziom $p$ ma dynamicznie estymowane prawdopodobieństwo przetrwania kontaktu $S(p) \in [0,1]$ (zależne od dolnej obwiedni czasowej, historii reakcji MM na zbliżenia ceny w bieżącym reżimie i odległości zmiennościowej). Realny koszt ruchu to całka z $V(p) \cdot S(p) + \widehat{V}_{\text{hidden}}(p)$, a nie surowe $\sum V(p)$. |
+| **Ściany i Cost-to-Move** | Sumuje surowe BTC w L2 (w tym „dekoracyjną” płynność daleko od ceny, która ucieknie przed kontaktem). | **Rachunek przeżywalności płynności (*Survival-Weighted Depth*):** Każdy poziom $p$ ma dynamicznie estymowane prawdopodobieństwo przetrwania kontaktu $S(p) \in [0,1]$ (zależne od dolnej obwiedni czasowej, historii reakcji MM na zbliżenia ceny w bieżącym reżimie i odległości zmiennościowej). Realny koszt ruchu to całka z $V(p) \cdot S(p) + \widehat{V}\sb{\text{hidden}}(p)$, a nie surowe $\sum V(p)$. |
 | **Toksyczność przepływu (VPIN)** | Klasyczny VPIN wrzuca do jednego worka kierunkowe uderzenia wielorybów i neutralny deltowo arbitraż Spot–Perp. | **Dekorelacja arbitrażu i Burst-Toxicity:** Najpierw odseparowujemy zsynchronizowane pary uderzeń przeciwnych lub jednoczesnych na Spot i Perp (arbitraż bazy), a toksyczność liczymy ze **sklastrowanych sweepów kierunkowych** zestawionych z czasem życia kwotowań MM po uderzeniu. |
 | **Blizny rynkowe (Scars)** | Zostawia dziesiątki przypadkowych stref po każdym większym ruchu. | **Kalibracja kwantylowa + zanik wykładniczo-zdarzeniowy:** Na danych historycznych wyznaczamy rozkład anomalii (poślizg $\times$ zaabsorbowany wolumen $\times$ zmiana OI). Blizną staje się wyłącznie zdarzenie z ogona rozkładu (np. >99.5 centyla), a jej „masa pamięciowa” maleje w funkcji czasu oraz stopnia przetestowania (każdy retest częściowo „rozładowuje” bliznę). |
 
@@ -583,7 +600,7 @@ Poniżej odnoszę się bezpośrednio do wszystkich Twoich uwag i rozwijam każdy
 Skoro mamy dostęp do surowych taśm i ksiąg z wielu giełd jednocześnie, możemy wyjść daleko poza statyczny bilans wolumenu i śledzić **zachowanie konkretnych automatów w czasie i przestrzeni ceny**:
 
 * **Kwantowanie i odcisk palca wielkich programów (*Algorithmic Fingerprinting*):**
-  Duże biura i prime brokerzy rzadko wysyłają okrągłe paczki w BTC (`1.000 BTC` to domena detalu i prostych botów). Ich silniki (TWAP, VWAP, POV — *Percentage of Volume*, Implementation Shortfall) tną zlecenie-matkę na paczki o stałym lub lekko zaszumionym **nominale dolarowym** (np. klastry wokół \$50k, \$100k, \$250k, co daje dynamicznie zmieniający się rozmiar $Q(t) = \text{const} / P(t)$) albo stałym procencie bieżącego obrotu. Wykrywanie tych ukrytych rytmów częstotliwościowych i nominałowych pozwala „zobaczyć” w tle aktywny program instytucjonalny, który skupuje lub dystrybuuje towar przez 40 minut.
+  Duże biura i prime brokerzy rzadko wysyłają okrągłe paczki w BTC (`1.000 BTC` to domena detalu i prostych botów). Ich silniki (TWAP, VWAP, POV — *Percentage of Volume*, Implementation Shortfall) tną zlecenie-matkę na paczki o stałym lub lekko zaszumionym **nominale dolarowym** (np. klastry wokół `$50k`, `$100k`, `$250k`, co daje dynamicznie zmieniający się rozmiar $Q(t) = \text{const} / P(t){}$) albo stałym procencie bieżącego obrotu. Wykrywanie tych ukrytych rytmów częstotliwościowych i nominałowych pozwala „zobaczyć” w tle aktywny program instytucjonalny, który skupuje lub dystrybuuje towar przez 40 minut.
 * **Śledzenie wędrówki tych samych zleceń po drabince (*Optimal Transport / Optical Flow na L2*):**
   Zamiast patrzeć na każdy poziom ceny osobno (tu ubyło, tam przybyło — jak w prostym bilansie *Cancel vs. Fill*, który faktycznie jest tylko jedną z dróg), możemy modelować **przepływ masy między poziomami** (np. metryką transportu optymalnego Wassersteina na zmianach książki). Jeśli z poziomu `95 200` znika `38.4 BTC`, a po 9 ms na `95 160` pojawia się `38.4 BTC` (lub rozbite na `18.4 + 20.0 BTC` na dwóch sąsiednich tickach), widzimy **ten sam podmiot w ruchu**:
   * ściana *goniąca cenę* = pilność egzekucji (prawdziwa intencja zawarcia transakcji),
@@ -692,7 +709,7 @@ Zachowujemy więc zarówno **porządek pojęciowy** (wiemy, co z czym porównuje
 Nie ograniczając się do trzech map, oto **12 propozycji warstw probabilistycznych i tomograficznych** zsynchronizowanych z osią ceny i czasu na wykresie, które w kolejnych etapach mogą konkurować lub łączyć się w hybrydy:
 
 1. **Tomografia Prawdy vs. Iluzji $P_{\text{real}}(p)$:** wizualny podział każdego klastra w L2 na „twardy rdzeń” (prawdopodobieństwo przyjęcia uderzenia) oraz „mgłę HFT” (płynność, która wyparuje przed kontaktem).
-2. **Mapa Ciemnej Masy $\widehat{M}_{\text{dark}}(p)$:** rekonstrukcja poziomów, na których w surowym L2 *nic nie widać*, ale matematyka wykryła syntetyczne icebergi, snajperów IOC, poduszki strefowe lub ściany Gammy opcyjnej.
+2. **Mapa Ciemnej Masy $\widehat{M}\sb{\text{dark}}(p)$:** rekonstrukcja poziomów, na których w surowym L2 *nic nie widać*, ale matematyka wykryła syntetyczne icebergi, snajperów IOC, poduszki strefowe lub ściany Gammy opcyjnej.
 3. **Asymetryczny Stożek Kosztu Ruchu (*Path of Least Resistance*):** dynamiczna wizualizacja stosunku realnego kapitału potrzebnego do przesunięcia ceny o $+\Delta P$ względem $-\Delta P$ (natychmiast odsłania kierunek mniejszego oporu).
 4. **Chmura Prawdopodobieństwa Dotarcia i Czasu Przejścia $P_{\text{reach}}(p, \tau)$:** projekcja w przód na prawo od aktualnej świecy — gęstość prawdopodobieństwa, gdzie znajdzie się cena za $\tau$ sekund/minut, z zaznaczeniem **tuneli szybkiego przelotu (próżni)** i **stref grzęźnięcia (lepkości)**.
 5. **Trójstanowy Rozkład Kontaktu na Barierze ($P_{\text{bounce}}$ / $P_{\text{break}}$ / $P_{\text{pin}}$):** dla każdej istotnej strefy nad i pod ceną — bieżące szanse na twarde odbicie, przełamanie z akceleracją albo magnetyczne „przyklejenie” i mielenie ceny.
@@ -701,7 +718,7 @@ Nie ograniczając się do trzech map, oto **12 propozycji warstw probabilistyczn
 8. **Wektory Migracji Płynności (*Orderflow Optical Flow*):** kierunkowe znaczniki na osi ceny pokazujące, czy wielkie bloki kapitału w tej chwili *zbliżają się do ceny*, *zamykają ją w kleszczach*, czy *cofają się schodkowo*.
 9. **Radar Przejść Fazowych MM (*Pre-Breakout Boil Gauge*):** nakładka HUD sygnalizująca moment przejścia książki ze stanu krystalicznego (stabilny market-making) w stan wrzenia (ucieczka płynności i strach przed adverse selection na sekundy przed ruchem).
 10. **Kompas Przewodnictwa i Lead–Lag (*Driver Attribution HUD*):** kto w tej sekundzie prowadzi cenę (Spot USD vs Perp USDT vs CME/Opcje vs czysty arbitraż bazy) wraz z wektorem wyprzedzenia w milisekundach.
-11. **Ślad Aktywnych Programów Wielorybów (*Parent-Order Footprint*):** detektor pracujących w tle algorytmów TWAP/VWAP/POV z estymacją kierunku, tempa (\$/min) i rytmu paczek.
+11. **Ślad Aktywnych Programów Wielorybów (*Parent-Order Footprint*):** detektor pracujących w tle algorytmów TWAP/VWAP/POV z estymacją kierunku, tempa (`$/min`) i rytmu paczek.
 12. **Mapa Pamięci i Polaryzacji Blizn (*Scar Polarity Overlay*):** zakotwiczone strefy historycznych anomalii z określeniem ich bieżącej polaryzacji (*magnes przyciągający niedokończoną aukcję* vs *aktywna bariera odrzucająca*) oraz stopnia zużycia przy retestach.
 
 ---
@@ -719,7 +736,7 @@ Skoro zakres jest tak bogaty i wielowymiarowy, próba zaprojektowania matematyki
 4. **Wątek 4: Ekologia Międzyrynkowa — Spot vs. Perp, Opcje (Gamma), Basis i Kaskady**
    *(Driver Attribution, Lead–Lag multi-venue, separacja arbitrażu bazy, dynamika OI/Funding/Term-Structure, rekonstrukcja prawdziwych kaskad likwidacji i klastrów Stop-Loss, bariery hedgingowe GEX).*
 5. **Wątek 5: Pola Prawdopodobieństwa, Pamięć Rynku (Blizny) i Adaptacja do Reżimów**
-   *(Matematyka map prawdopodobieństwa na osi ceny: $P_{\text{reach}}$, $P_{\text{bounce/break/pin}}$, teoretyczne ekstrema i wyczerpanie $P_{\text{exhaustion}}$, mechanika powstawania i wygaszania blizn oraz ciągły tensor reżimów rynku).*
+   *(Matematyka map prawdopodobieństwa na osi ceny:* $P_{\text{reach}}$*,* $P_{\text{bounce/break/pin}}$*, teoretyczne ekstrema i wyczerpanie* $P_{\text{exhaustion}}$*, mechanika powstawania i wygaszania blizn oraz ciągły tensor reżimów rynku).*
 6. **Wątek 6: Fuzja Wieloczęstotliwościowa, Higiena Strumieni i Laboratorium Walidacji Statystycznej**
    *(Synchronizacja ms z 1s/5s, kompensacja jittera między giełdami, mapowanie bazy na wykres docelowy oraz metodologia testowania każdego narzędzia i hybrydy na danych historycznych pod kątem realnej przewagi wyprzedzającej).*
 7. **Wątek 7: Architektura Wizualna „Rentgen Vision” — Zakotwiczone Nakładki i HUD na cTraderze**
@@ -1124,7 +1141,7 @@ Najlepszy sposób na rozwijanie tych 8 wątków to **nie zadawanie wszystkich py
 
 ### Wątek 6: Pola Prawdopodobieństwa, Dynamika Kontaktu i Predykcja Ekstremów
 1. **Wybór procesu stochastycznego dla $P_{\text{reach}}(p, \tau)$:** *„Porównaj trzy silniki matematyczne dla chmury dotarcia w niejednorodnej książce: (a) dyfuzję z nieliniowym tarciem i dryfem, (b) proces punktowy Hawkesa z barierami, (c) łańcuch Markowa na dyskretnej siatce koszyków cenowych. Który najlepiej oddaje przeloty przez próżnie i skoki kaskadowe?”*
-2. **Tick-by-tick Bayes na kontakcie z barierą:** *„Jak aktualizować rozkład trójstanowy ($P_{\text{bounce}}$ / $P_{\text{break}}$ / $P_{\text{pin}}$) z każdą kolejną paczką egzekucji na ścianie? Które pojedyncze zdarzenie powinno najgwałtowniej przechylać szalę z odbicia na przełamanie?”*
+2. **Tick-by-tick Bayes na kontakcie z barierą:** *„Jak aktualizować rozkład trójstanowy (*$P_{\text{bounce}}$ */* $P_{\text{break}}$ */* $P_{\text{pin}}$*) z każdą kolejną paczką egzekucji na ścianie? Które pojedyncze zdarzenie powinno najgwałtowniej przechylać szalę z odbicia na przełamanie?”*
 3. **Bilans energii fali ($P_{\text{exhaustion}}$ — teoretyczne ekstrema):** *„Jak formalnie ująć ‘zasób paliwa’ trwającego impulsu i ‘skumulowaną pracę oporu’ na jego drodze, aby wyznaczyć strefę wyczerpania zanim cena zawróci — oraz jak odróżnić prawdziwe wyczerpanie od chwilowego przystanku przed drugą falą napędu ze Spotu?”*
 4. **Entropia i pewność modelu (Kiedy system „nie wie”):** *„Jak do każdego pola prawdopodobieństwa policzyć miarę niepewności/wiarygodności, żeby wyraźnie oddzielać strefy o wysokiej przewadze statystycznej od reżimów czystego szumu?”*
 5. **Pole ryzyka pułapki płynnościowej (*Stop-Run / Fakeout*):** *„Jak zbudować osobne pole probabilistyczne oceniające szanse, że wybicie poza kluczowy poziom będzie krótką pułapką płynnościową (przebicie małym kosztem → odpalenie stopów → natychmiastowa absorpcja i szybki powrót do zakresu)?”*
@@ -1138,7 +1155,7 @@ Najlepszy sposób na rozwijanie tych 8 wątków to **nie zadawanie wszystkich py
 
 ### Wątek 8: Architektura Wizualna „Rentgen Vision” i HUD na cTraderze
 1. **Trzy alternatywne języki graficzne na osi ceny:** *„Zaproponuj 3 zupełnie różne koncepcje wizualne (np. mapa izolinii gęstości, dynamiczne profile boczne po prawej stronie ceny, subtelne pasy termiczne w tle), które jednocześnie i bez zasłaniania świec odróżniają: Twardy Rdzeń, Mgłę Iluzji, Ciemną Masę, Próżnię i Bliznę.”*
-2. **Czytelność prawdopodobieństwa w 0,5 sekundy:** *„Jak zwizualizować chmurę dotarcia $P_{\text{reach}}(p, \tau)$, trójstanowy rozkład kontaktu ($P_{\text{bounce}}$ / $P_{\text{break}}$ / $P_{\text{pin}}$) oraz strefę wyczerpania $P_{\text{exhaustion}}$ tak, żeby jednym rzutem oka przekazać zarówno kierunek przewagi, jak i poziom pewności modelu?”*
+2. **Czytelność prawdopodobieństwa w 0,5 sekundy:** *„Jak zwizualizować chmurę dotarcia* $P_{\text{reach}}(p, \tau)$*, trójstanowy rozkład kontaktu (*$P_{\text{bounce}}$ */* $P_{\text{break}}$ */* $P_{\text{pin}}$*) oraz strefę wyczerpania* $P_{\text{exhaustion}}$ *tak, żeby jednym rzutem oka przekazać zarówno kierunek przewagi, jak i poziom pewności modelu?”*
 3. **Projekt peryferyjnego kokpitu HUD:** *„Jak ułożyć globalny HUD dla metryk nieprzestrzennych (Reżim, Kompas Spot/Perp + Lead-Lag, Termometr wrzenia MM, aktywne programy wielorybów, kluczowe alerty Rozbieżności), aby był możliwy do odczytu kątem oka bez odrywania wzroku od aktualnej świecy?”*
 4. **Soczewki i widoczność wyzwalana kontekstem (*Context-Triggered Visibility*):** *„Zaprojektuj 3–4 przełączalne tryby/soczewki oraz reguły automatycznego wygaszania warstw w stanie neutralnym — tak, żeby wykres pozostawał czysty w spokoju i ‘zapalał się’ wyłącznie w punktach anomalii lub kontaktu z ważnym poziomem.”*
 5. **Dwuścieżkowa histereza renderowania:** *„Jak rozdzielić płynne wygładzanie spokojnych nakładek probabilistycznych (ochrona przed epileptycznym migotaniem na ekranie) od natychmiastowego, bezopóźnieniowego ostrzeżenia wizualnego przy zdarzeniach dyskretnych typu Phantom Pull, Flipping lub przejście fazowe?”*
