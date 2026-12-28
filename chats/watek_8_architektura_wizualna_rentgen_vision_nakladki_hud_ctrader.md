@@ -152,7 +152,11 @@ Aby nie przekraczać pojemności roboczej percepcji wzrokowej (`4 ± 1` aktywne 
 
 ### Mechanizm *Context-Triggered Visibility (CTV)* i Budżet Uwagi:
 1. **Bramkowanie osiągalnością i kwantylem anomalii:** przezroczystość dowolnego obiektu na poziomie `p` jest ciągłą funkcją prawdopodobieństwa dotarcia w bieżącym reżimie oraz siły anomalii:
-   $$\alpha_{\text{vis}}(p, t) = \alpha_{\max} \cdot \sigma\!\left(\frac{P_{\text{reach}}(p, \tau^*) - \theta_r}{\kappa_r}\right) \cdot \sigma\!\left(\frac{Z_{\text{mass}}(p) - \theta_z}{\kappa_z}\right)$$
+
+   $$
+   \alpha_{\text{vis}}(p, t) = \alpha_{\max} \cdot \sigma\!\left(\frac{P_{\text{reach}}(p, \tau^*) - \theta_r}{\kappa_r}\right) \cdot \sigma\!\left(\frac{Z_{\text{mass}}(p) - \theta_z}{\kappa_z}\right)
+   $$
+
    Ściana oddalona o `1200 USD` w spokojnej kompresji ma `alpha < 8%` (nie rozprasza), ale w sekundzie otwarcia Tunelu Próżni jej $P_{\text{reach}}$ skacze i poziom samoczynnie wyłania się z mroku.
 2. **Automatyczna modulacja przez Reżim (sprzężenie z Wątkiem 5):** w reżimie `CASCADE / -GEX SQUEEZE` system automatycznie tłumi drobne pasywne ściany L2 (które rynek przebija jak papier), a podbija kontrast Tuneli Próżni, klastrów likwidacji $P_{\text{cascade}}$ oraz dalekich siatek hamowania $P_{\text{exhaustion}}$. W reżimie `GAMMA PIN / CRYSTAL` priorytet dostają klamry `+GEX`, korytarzowanie MM i poduszki icebergowe.
 3. **Sztywny limit *Top-K Salience*:** w widocznym oknie ceny jednocześnie może być w pełni rozwiniętych maksymalnie `5` Blizn, `2` Kapsuły Kontaktu (najbliższa góra i najbliższy dół) oraz `2` najmocniejsze kafelki Rozbieżności.
